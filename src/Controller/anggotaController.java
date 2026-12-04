@@ -4,10 +4,7 @@
  */
 package Controller;
 
-/**
- *
- * @author HYPE AMD
- */
+
 public class anggotaController {
     
 }
