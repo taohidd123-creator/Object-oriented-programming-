@@ -8,17 +8,25 @@ package model;
  *
  * @author Hypernova
  */
+import java.math.BigDecimal;
+
 public class produk {
     private int id_produk;
     private int id_kategori;
-    private int id_supplier;
+    private String id_supplier;
     private String namaProduk;
-    private double hargaProduk;
+    private BigDecimal hargaProduk;
 
-    public produk() {
+    public produk(int id_produk, int id_kategori, String id_supplier, String namaProduk, BigDecimal hargaProduk) {
+        this.id_produk = id_produk;
+        this.id_kategori = id_kategori;
+        this.id_supplier = id_supplier;
+        this.namaProduk = namaProduk;
+        this.hargaProduk = hargaProduk;
     }
 
-    public int getId_produk() {
+    
+       public int getId_produk() {
         return id_produk;
     }
 
@@ -34,11 +42,11 @@ public class produk {
         this.id_kategori = id_kategori;
     }
 
-    public int getId_supplier() {
+    public String getId_supplier() {
         return id_supplier;
     }
 
-    public void setId_supplier(int id_supplier) {
+    public void setId_supplier(String id_supplier) {
         this.id_supplier = id_supplier;
     }
 
@@ -50,11 +58,11 @@ public class produk {
         this.namaProduk = namaProduk;
     }
 
-    public double getHargaProduk() {
+    public BigDecimal getHargaProduk() {
         return hargaProduk;
     }
 
-    public void setHargaProduk(double hargaProduk) {
+    public void setHargaProduk(BigDecimal hargaProduk) {
         this.hargaProduk = hargaProduk;
     }
     

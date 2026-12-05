@@ -9,5 +9,29 @@ package model;
  * @author Hypernova
  */
 public class kategori {
+    private int id_kategori;
+    private String namaKategori;
+    
+    public kategori(int id_kategori, String namaKategori){
+    this.id_kategori = id_kategori;
+    this.namaKategori = namaKategori;
+    }
+
+    public int getId_kategori() {
+        return id_kategori;
+    }
+
+    public void setId_kategori(int id_kategori) {
+        this.id_kategori = id_kategori;
+    }
+
+    public String getNamaKategori() {
+        return namaKategori;
+    }
+
+    public void setNamaKategori(String namaKategori) {
+        this.namaKategori = namaKategori;
+    }
+    
     
 }

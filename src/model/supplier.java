@@ -9,27 +9,34 @@ package model;
  * @author Hypernova
  */
 public class supplier {
-    private String id_supllier;
-    private String namaSupllier;
+    private String id_supplier;
+    private String namaSupplier;
     private String alamat;
     private String noTelp;
+
+    public supplier(String id_supplier, String namaSupplier, String alamat, String noTelp) {
+        this.id_supplier = id_supplier;
+        this.namaSupplier = namaSupplier;
+        this.alamat = alamat;
+        this.noTelp = noTelp;
+    }
     
-    public supplier(){}
+   
 
-    public String getId_supllier() {
-        return id_supllier;
+    public String getId_supplier() {
+        return id_supplier;
     }
 
-    public void setId_supllier(String id_supllier) {
-        this.id_supllier = id_supllier;
+    public void setId_supplier(String id_supllier) {
+        this.id_supplier = id_supllier;
     }
 
-    public String getNamaSupllier() {
-        return namaSupllier;
+    public String getNamaSupplier() {
+        return namaSupplier;
     }
 
-    public void setNamaSupllier(String namaSupllier) {
-        this.namaSupllier = namaSupllier;
+    public void setNamaSupplier(String namaSupllier) {
+        this.namaSupplier = namaSupllier;
     }
 
     public String getAlamat() {

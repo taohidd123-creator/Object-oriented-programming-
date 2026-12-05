@@ -14,4 +14,40 @@ public class stok {
     private int id_produk;
     private int jumlahStok;
     private Date tanggal;
+    
+    public stok(){}
+
+    public int getId_stok() {
+        return id_stok;
+    }
+
+    public void setId_stok(int id_stok) {
+        this.id_stok = id_stok;
+    }
+
+    public int getId_produk() {
+        return id_produk;
+    }
+
+    public void setId_produk(int id_produk) {
+        this.id_produk = id_produk;
+    }
+
+    public int getJumlahStok() {
+        return jumlahStok;
+    }
+
+    public void setJumlahStok(int jumlahStok) {
+        this.jumlahStok = jumlahStok;
+    }
+
+    public Date getTanggal() {
+        return tanggal;
+    }
+
+    public void setTanggal(Date tanggal) {
+        this.tanggal = tanggal;
+    }
+    
+    
 }
