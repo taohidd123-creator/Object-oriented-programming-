@@ -50,75 +50,68 @@ public class stokDao {
         return list;
     }
 
-    // Mengambil stok berdasarkan ID
-    public stok getById(int id) {
-        String sql = "SELECT * FROM stok WHERE id_stok = ?";
+   
+    
+public stok getById(int id) {
+    String sql = "SELECT * FROM stok WHERE id_stok = ?";
 
-        try (Connection conn = koneksi.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
+    try (Connection conn = koneksi.getConnection();
+         PreparedStatement ps = conn.prepareStatement(sql)) {
 
-            ps.setInt(1, id);
+        ps.setInt(1, id);
 
-            try (ResultSet rs = ps.executeQuery()) {
-                if (rs.next()) {
-                    stok s = new stok();
-                    return new stok(
+        try (ResultSet rs = ps.executeQuery()) {
+            if (rs.next()) {
+                return new stok(
                     rs.getInt("id_stok"),
-                        rs.getInt("id_produk"),
-                        rs.getInt("jumlah_stok"),
-                        rs.getDate("tanggal")
-                    );
-                    String tgl = rs.getString("tanggal");
-                    if (tgl != null) {
-                        s.setTanggal(java.sql.Date.valueOf(tgl.substring(0, 10)));
-                    }
-
-                    return s;
-                }
+                    rs.getInt("id_produk"),
+                    rs.getInt("jumlah_stok"),
+                    rs.getDate("tanggal")
+                );
             }
-
-        } catch (SQLException e) {
-            System.out.println("Gagal mencari stok: "
-                    + e.getMessage());
         }
 
-        return null;
+    } catch (SQLException e) {
+        System.out.println("Gagal mencari stok: " + e.getMessage());
     }
 
-    // Mengambil stok berdasarkan produk
-    public List<stok> getByProduk(int idProduk) {
-        List<stok> list = new ArrayList<>();
+    return null;
+}
 
-        String sql = "SELECT * FROM stok WHERE id_produk = ?";
 
-        try (Connection conn = koneksi.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
+// Mengambil stok berdasarkan produk
+public List<stok> getByProduk(int idProduk) {
+    List<stok> list = new ArrayList<>();
 
-            ps.setInt(1, idProduk);
+    String sql = "SELECT * FROM stok WHERE id_produk = ?";
 
-            try (ResultSet rs = ps.executeQuery()) {
-                while (rs.next()) {
-                    stok s = new stok();
-                    s.setId_stok(rs.getInt("id_stok"));
-                    s.setId_produk(rs.getInt("id_produk"));
-                    s.setJumlahStok(rs.getInt("jumlah_stok"));
+    try (Connection conn = koneksi.getConnection();
+         PreparedStatement ps = conn.prepareStatement(sql)) {
 
-                    String tgl = rs.getString("tanggal");
-                    if (tgl != null) {
-                        s.setTanggal(java.sql.Date.valueOf(tgl.substring(0, 10)));
-                    }
+        ps.setInt(1, idProduk);
 
-                    list.add(s);
-                }
+        try (ResultSet rs = ps.executeQuery()) {
+            while (rs.next()) {
+
+                stok s = new stok(
+                    rs.getInt("id_stok"),
+                    rs.getInt("id_produk"),
+                    rs.getInt("jumlah_stok"),
+                    rs.getDate("tanggal")
+                );
+
+                list.add(s);
             }
-
-        } catch (SQLException e) {
-            System.out.println("Gagal mencari stok produk: "
-                    + e.getMessage());
         }
 
-        return list;
+    } catch (SQLException e) {
+        System.out.println("Gagal mencari stok produk: "
+                + e.getMessage());
     }
+
+    return list;
+}
+
 
     // Menambahkan stok
     public boolean insert(stok s) {
@@ -133,8 +126,9 @@ public class stokDao {
             ps.setInt(2, s.getJumlahStok());
             ps.setString(3, new java.sql.Date(s.getTanggal().getTime()).toString());
 
+            System.out.println("berhasil");
             return ps.executeUpdate() > 0;
-
+            
         } catch (SQLException e) {
             System.out.println("Gagal menambahkan stok: "
                     + e.getMessage());

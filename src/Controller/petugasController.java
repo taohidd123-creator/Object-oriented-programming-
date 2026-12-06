@@ -29,51 +29,51 @@ public class petugasController {
         tableModel = new DefaultTableModel(
             new Object[]{"NO", "ID Petugas", "Nama", "Username", "Password"}, 0
         );
-        view.getTabel_Petugas().setModel(tableModel);
+        view.getTbl_petugas().setModel(tableModel);
     }
 
     public void clearForm() {
-        view.getTxt_idPetugas().setText("");
-        view.getTxt_nama().setText("");
-        view.getTxt_username().setText("");
-        view.getTxt_password().setText("");
-        view.getTabel_Petugas().clearSelection();
+        view.getTxt_idpetugas().setText("");
+        view.getTxt_namapetugas().setText("");
+        view.getTxt_username_pet().setText("");
+        view.getTxt_password_pet().setText("");
+        view.getTbl_petugas().clearSelection();
     }
 
     public void tampilData() {
-        List<petugas> list = dao.getAllPetugas();
+        List<petugas> list = dao.getAll();
         tableModel.setRowCount(0);
         int no = 1;
         for (petugas p : list) {
             Object[] row = {
                 no++,
-                p.getIdPetugas(),
-                p.getNama(),
-                p.getUsername(),
-                p.getPassword()
+                p.getId_petugas(),
+                p.getNamaPetugas(),
+                p.getUsernamePetugas(),
+                p.getPasswordPetugas()
             };
             tableModel.addRow(row);
         }
     }
 
     public void setTableClick() {
-        view.getTabel_Petugas().getSelectionModel().addListSelectionListener(e -> {
-            int row = view.getTabel_Petugas().getSelectedRow();
+        view.getTbl_petugas().getSelectionModel().addListSelectionListener(e -> {
+            int row = view.getTbl_petugas().getSelectedRow();
             if (row != -1) {
-                view.getTxt_idPetugas().setText(tableModel.getValueAt(row, 1).toString());
-                view.getTxt_nama().setText(tableModel.getValueAt(row, 2).toString());
-                view.getTxt_username().setText(tableModel.getValueAt(row, 3).toString());
-                view.getTxt_password().setText(tableModel.getValueAt(row, 4).toString());
+                view.getTxt_idpetugas().setText(tableModel.getValueAt(row, 1).toString());
+                view.getTxt_namapetugas().setText(tableModel.getValueAt(row, 2).toString());
+                view.getTxt_username_pet().setText(tableModel.getValueAt(row, 3).toString());
+                view.getTxt_password_pet().setText(tableModel.getValueAt(row, 4).toString());
             }
         });
     }
 
     public void simpanData() {
         petugas p = new petugas();
-        p.setIdPetugas(view.getTxt_idPetugas().getText());
-        p.setNama(view.getTxt_nama().getText());
-        p.setUsername(view.getTxt_username().getText());
-        p.setPassword(view.getTxt_password().getText());
+        p.setId_petugas(view.getTxt_idpetugas().getText());
+        p.setNamaPetugas(view.getTxt_namapetugas().getText());
+        p.setUsernamePetugas(view.getTxt_username_pet().getText());
+        p.setPasswordPetugas(view.getTxt_password_pet().getText());
 
         if (dao.insert(p)) {
             JOptionPane.showMessageDialog(view, "Data petugas tersimpan!");
@@ -85,13 +85,13 @@ public class petugasController {
     }
 
     public void updateData() {
-        int baris = view.getTabel_Petugas().getSelectedRow();
+        int baris = view.getTbl_petugas().getSelectedRow();
         if (baris != -1) {
             petugas p = new petugas();
-            p.setIdPetugas(view.getTxt_idPetugas().getText());
-            p.setNama(view.getTxt_nama().getText());
-            p.setUsername(view.getTxt_username().getText());
-            p.setPassword(view.getTxt_password().getText());
+            p.setId_petugas(view.getTxt_idpetugas().getText());
+            p.setNamaPetugas(view.getTxt_namapetugas().getText());
+            p.setUsernamePetugas(view.getTxt_username_pet().getText());
+            p.setPasswordPetugas(view.getTxt_password_pet().getText());
 
             if (dao.update(p)) {
                 JOptionPane.showMessageDialog(view, "Data petugas terupdate!");
@@ -106,7 +106,7 @@ public class petugasController {
     }
 
     public void hapusData() {
-        int baris = view.getTabel_Petugas().getSelectedRow();
+        int baris = view.getTbl_petugas().getSelectedRow();
         if (baris != -1) {
             String id = tableModel.getValueAt(baris, 1).toString();
             if (dao.delete(id)) {
@@ -122,8 +122,8 @@ public class petugasController {
     }
 
     public void setButtonListener() {
-        view.getBtn_simpan().addActionListener(e -> simpanData());
-        view.getBtn_ubah().addActionListener(e -> updateData());
-        view.getBtn_hapus().addActionListener(e -> hapusData());
+        view.getBtn_simpan_petugas().addActionListener(e -> simpanData());
+        view.getBtn_ubah_petugas().addActionListener(e -> updateData());
+        view.getBtn_hapus_petugas().addActionListener(e -> hapusData());
     }
 }

@@ -6,55 +6,49 @@ import javax.swing.JTextField;
 import javax.swing.JPasswordField;
 
 public class loginView extends javax.swing.JFrame {
-
     private loginController loginControl;
+    
+    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(loginView.class.getName());
 
+    /**
+     * Creates new form LoginView
+     */
     public loginView() {
-        initComponents();
-        init();
-        setLocationRelativeTo(null);
+    initComponents();
+
+    loginControl = new loginController(this);
+
+    init();
+
+    setTitle("Login Koperasi Desa Merah Putih");
+    setDefaultCloseOperation(javax.swing.JFrame.EXIT_ON_CLOSE);
+
+    pack();
+    setLocationRelativeTo(null);
+}
+    private void init(){
+        btn_login.addActionListener(e -> loginControl.login());
+    }
+                      
+
+    private void btn_cancelActionPerformed(java.awt.event.ActionEvent evt) {                                           
+        // TODO add your handling code here:
+    }                                          
+    // TODO add your handling code here:
+
+
+    private void txtpasswordActionPerformed(java.awt.event.ActionEvent evt) {                                            
+        // TODO add your handling code here:
+    }                                           
+    public static void main(String args[]) {
+       
+        java.awt.EventQueue.invokeLater(() -> new loginView().setVisible(true));
     }
 
-    private void init() {
-        loginControl = new loginController(this);
-    }
+    
 
-    // ==============================
-    // GETTER DAN SETTER
-    // ==============================
 
-    public JButton getBtn_keluar() {
-        return btn_keluar;
-    }
-
-    public void setBtn_keluar(JButton btn_keluar) {
-        this.btn_keluar = btn_keluar;
-    }
-
-    public JButton getBtn_login() {
-        return btn_login;
-    }
-
-    public void setBtn_login(JButton btn_login) {
-        this.btn_login = btn_login;
-    }
-
-    public JTextField getTxt_password() {
-        return txt_password;
-    }
-
-    public void setTxt_password(JPasswordField txt_password) {
-        this.txt_password = txt_password;
-    }
-
-    public JTextField getTxt_username() {
-        return txt_username;
-    }
-
-    public void setTxt_username(JTextField txt_username) {
-        this.txt_username = txt_username;
-    }
-
+   
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
@@ -213,31 +207,6 @@ public class loginView extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_btn_loginActionPerformed
 
-    /**
-     * @param args the command line arguments
-     */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            ex.printStackTrace();
-        }
-        //</editor-fold>
-
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new loginView().setVisible(true));
-    }
-
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btn_keluar;
     private javax.swing.JButton btn_login;
@@ -252,4 +221,35 @@ public class loginView extends javax.swing.JFrame {
     private javax.swing.JTextField txt_username;
     // End of variables declaration//GEN-END:variables
 
+        public JButton getBtn_cancel() {
+        return btn_keluar;
+    }
+
+    public void setBtn_cancel(JButton btn_keluar) {
+        this.btn_keluar = btn_keluar;
+    }
+
+    public JButton getBtn_login() {
+        return btn_login;
+    }
+
+    public void setBtn_login(JButton btn_login) {
+        this.btn_login = btn_login;
+    }
+
+    public JTextField getTxtpassword() {
+        return txt_password;
+    }
+
+    public void setTxtpassword(JTextField txt_password) {
+        this.txt_password = txt_password;
+    }
+
+    public JTextField getTxtusername() {
+        return txt_username;
+    }
+
+    public void setTxtusername(JTextField txtusername) {
+        this.txt_username = txtusername;
+    }
 }

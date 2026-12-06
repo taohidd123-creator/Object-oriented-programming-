@@ -6,6 +6,7 @@ import model.petugas;
 import javax.swing.JOptionPane;
 import View.mainView;
 
+
 public class loginController {
     private loginView view;
     private petugasDao dao;
@@ -15,8 +16,8 @@ public class loginController {
         dao = new petugasDao();
     }
     public void login(){
-        String username = view.getTxt_username().getText();
-        String password = view.getTxt_password().getText();
+        String username = view.getTxtusername().getText();
+        String password = view.getTxtpassword().getText();
         if (username.isEmpty() || password.isEmpty()){
             JOptionPane.showMessageDialog(null, "Username dan Password tidak boleh Kosong!");
             return;
