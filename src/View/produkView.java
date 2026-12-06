@@ -15,6 +15,7 @@ public class produkView extends javax.swing.JPanel {
      */
     public produkView() {
         initComponents();
+        new Controller.produkController();
     }
 
     /**

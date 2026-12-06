@@ -15,6 +15,7 @@ public class laporanView extends javax.swing.JPanel {
      */
     public laporanView() {
         initComponents();
+        new Controller.laporanController(this);
     }
 
     /**

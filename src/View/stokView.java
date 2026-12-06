@@ -15,6 +15,7 @@ public class stokView extends javax.swing.JPanel {
      */
     public stokView() {
         initComponents();
+        new Controller.stokController();
     }
 
     /**
