@@ -144,7 +144,6 @@ public class petugasDao {
         }
     }
 
-    // MENCARI PETUGAS BERDASARKAN ID
     public petugas getById(String idPetugas) {
 
         String sql = "SELECT * FROM petugas WHERE id_petugas = ?";

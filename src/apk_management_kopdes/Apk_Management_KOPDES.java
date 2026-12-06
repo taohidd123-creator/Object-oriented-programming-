@@ -8,13 +8,26 @@ package apk_management_kopdes;
  *
  * @author HYPE AMD
  */
+
+import config.koneksi;
+import java.sql.Connection;
+
 public class Apk_Management_KOPDES {
 
-    /**
-     * @param args the command line arguments
-     */
     public static void main(String[] args) {
-        // TODO code application logic here
+
+        try (Connection conn = koneksi.getConnection()) {
+
+            System.out.println("Koneksi database berhasil!");
+
+            // Nanti jalankan aplikasi di sini
+            // new LoginView().setVisible(true);
+
+        } catch (Exception e) {
+
+            System.out.println("Koneksi database gagal!");
+            e.printStackTrace();
+
+        }
     }
-    
 }
