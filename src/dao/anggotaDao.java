@@ -21,15 +21,14 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class anggotaDao {
-
     public List<anggota> getAll() {
 
         List<anggota> data = new ArrayList<>();
 
         String sql = "SELECT * FROM anggota";
 
-        try (Connection conn = koneksi.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql);
+        try (Connection con = koneksi.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql);
              ResultSet rs = ps.executeQuery()) {
 
             while (rs.next()) {
@@ -57,8 +56,8 @@ public class anggotaDao {
                    + "(id_anggota, nama_anggota, alamat, no_telepon) "
                    + "VALUES (?, ?, ?, ?)";
 
-        try (Connection conn = koneksi.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
+        try (Connection con = koneksi.getConnection();
+     PreparedStatement ps = con.prepareStatement(sql))  {
 
             ps.setString(1, a.getId_anggota());
             ps.setString(2, a.getNamaAnggota());
@@ -80,8 +79,8 @@ public class anggotaDao {
                    + "nama_anggota = ?, alamat = ?, no_telepon = ? "
                    + "WHERE id_anggota = ?";
 
-        try (Connection conn = koneksi.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
+        try (Connection con = koneksi.getConnection();
+     PreparedStatement ps = con.prepareStatement(sql))  {
 
             ps.setString(1, a.getNamaAnggota());
             ps.setString(2, a.getAlamatAnggota());
