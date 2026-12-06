@@ -10,24 +10,25 @@ package apk_management_kopdes;
  */
 
 import config.koneksi;
+import dao.kategoriDao;
 import java.sql.Connection;
+import dao.produkDao;
+import java.math.BigDecimal;
+import java.util.Date;
+import model.kategori;
+import model.produk;
+import model.stok;
+
 
 public class Apk_Management_KOPDES {
 
     public static void main(String[] args) {
-
-        try (Connection conn = koneksi.getConnection()) {
-
-            System.out.println("Koneksi database berhasil!");
-
-            // Nanti jalankan aplikasi di sini
-            // new LoginView().setVisible(true);
-
-        } catch (Exception e) {
-
-            System.out.println("Koneksi database gagal!");
-            e.printStackTrace();
-
-        }
+        stok s1 = new stok(1, 1, 11, "2");
+        kategoriDao daoK = new kategoriDao();
+        daoK.delete(2);
+        produk p = new produk(1, "usu", 1, new BigDecimal("10.000"));
+        produkDao dao = new produkDao();
+        dao.insert(p);
+      
     }
 }

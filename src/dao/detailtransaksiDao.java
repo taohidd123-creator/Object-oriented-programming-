@@ -92,7 +92,7 @@ public class detailtransaksiDao {
 
             try (ResultSet rs = ps.executeQuery()) {
                 while (rs.next()) {
-                    detailTransaksi d = new detailTransaksi();
+                    detailTransaksi d = new detailTransaksi(idTransaksi, idTransaksi, idTransaksi, idTransaksi, BigDecimal.ZERO, BigDecimal.ZERO);
                     d.setId_detail(rs.getInt("id_detail"));
                     d.setId_transaksi(rs.getInt("id_transaksi"));
                     d.setId_produk(rs.getInt("id_produk"));

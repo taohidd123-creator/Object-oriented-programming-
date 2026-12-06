@@ -20,6 +20,16 @@ public class detailTransaksi {
 
     public detailTransaksi() {
     }
+    
+    
+    public detailTransaksi(int id_detail, int id_transaksi, int id_produk, int jumlah, BigDecimal harga, BigDecimal subtotal) {
+        this.id_detail = id_detail;
+        this.id_transaksi = id_transaksi;
+        this.id_produk = id_produk;
+        this.jumlah = jumlah;
+        this.harga = harga;
+        this.subtotal = subtotal;
+    }
 
     public int getId_detail() {
         return id_detail;

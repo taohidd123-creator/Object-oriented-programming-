@@ -1,4 +1,4 @@
-/*
+ /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
@@ -53,7 +53,7 @@ public class anggotaDao {
     public boolean insert(anggota a) {
 
         String sql = "INSERT INTO anggota "
-                   + "(id_anggota, nama_anggota, alamat, no_telepon) "
+                   + "(id_anggota, nama_anggota, alamat, no_telp) "
                    + "VALUES (?, ?, ?, ?)";
 
         try (Connection con = koneksi.getConnection();

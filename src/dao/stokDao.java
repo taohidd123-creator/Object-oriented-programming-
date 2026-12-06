@@ -27,11 +27,13 @@ public class stokDao {
              ResultSet rs = ps.executeQuery()) {
 
             while (rs.next()) {
-                stok s = new stok();
-                s.setId_stok(rs.getInt("id_stok"));
-                s.setId_produk(rs.getInt("id_produk"));
-                s.setJumlahStok(rs.getInt("jumlah_stok"));
-
+                stok s = new stok(
+                rs.getInt("id_stok"),
+                    rs.getInt("id_produk"),
+                    rs.getInt("jumlah_stok"),
+                    rs.getDate("tanggal")
+                );
+                     
                 String tgl = rs.getString("tanggal");
                 if (tgl != null) {
                     s.setTanggal(java.sql.Date.valueOf(tgl.substring(0, 10)));
@@ -60,10 +62,12 @@ public class stokDao {
             try (ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
                     stok s = new stok();
-                    s.setId_stok(rs.getInt("id_stok"));
-                    s.setId_produk(rs.getInt("id_produk"));
-                    s.setJumlahStok(rs.getInt("jumlah_stok"));
-
+                    return new stok(
+                    rs.getInt("id_stok"),
+                        rs.getInt("id_produk"),
+                        rs.getInt("jumlah_stok"),
+                        rs.getDate("tanggal")
+                    );
                     String tgl = rs.getString("tanggal");
                     if (tgl != null) {
                         s.setTanggal(java.sql.Date.valueOf(tgl.substring(0, 10)));
