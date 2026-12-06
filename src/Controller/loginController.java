@@ -8,7 +8,3 @@ package Controller;
  *
  * @author Hypernova
  */
-import.dao.petugasDao;
-public class loginController {
-    private 
-}

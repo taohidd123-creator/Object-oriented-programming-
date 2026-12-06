@@ -5,6 +5,19 @@
         <group>
             <file>file:/C:/Users/HYPE%20AMD/OneDrive/Dokumen/OOP/Apk_Management_KOPDES/src/Controller/mainController.java</file>
             <file>file:/C:/Users/HYPE%20AMD/OneDrive/Dokumen/OOP/Apk_Management_KOPDES/src/Controller/anggotaController.java</file>
+            <file>file:/C:/Users/HYPE%20AMD/OneDrive/Dokumen/OOP/Apk_Management_KOPDES/src/Controller/loginController.java</file>
+            <file>file:/C:/Users/HYPE%20AMD/OneDrive/Dokumen/OOP/Apk_Management_KOPDES/src/dao/kategoriDao.java</file>
+            <file>file:/C:/Users/HYPE%20AMD/OneDrive/Dokumen/OOP/Apk_Management_KOPDES/src/dao/anggotaDao.java</file>
+            <file>file:/C:/Users/HYPE%20AMD/OneDrive/Dokumen/OOP/Apk_Management_KOPDES/src/dao/petugasDao.java</file>
+            <file>file:/C:/Users/HYPE%20AMD/OneDrive/Dokumen/OOP/Apk_Management_KOPDES/src/dao/transaksiDao.java</file>
+            <file>file:/C:/Users/HYPE%20AMD/OneDrive/Dokumen/OOP/Apk_Management_KOPDES/src/dao/supplierDao.java</file>
+            <file>file:/C:/Users/HYPE%20AMD/OneDrive/Dokumen/OOP/Apk_Management_KOPDES/src/config/koneksi.java</file>
+            <file>file:/C:/Users/HYPE%20AMD/OneDrive/Dokumen/OOP/Apk_Management_KOPDES/src/View/GradientPanel.java</file>
+            <file>file:/C:/Users/HYPE%20AMD/OneDrive/Dokumen/OOP/Apk_Management_KOPDES/src/View/WavePanel.java</file>
+            <file>file:/C:/Users/HYPE%20AMD/OneDrive/Dokumen/OOP/Apk_Management_KOPDES/src/dao/produkDao.java</file>
+            <file>file:/C:/Users/HYPE%20AMD/OneDrive/Dokumen/OOP/Apk_Management_KOPDES/src/model/anggota.java</file>
+            <file>file:/C:/Users/HYPE%20AMD/OneDrive/Dokumen/OOP/Apk_Management_KOPDES/src/View/laporanView.java</file>
+            <file>file:/C:/Users/HYPE%20AMD/OneDrive/Dokumen/OOP/Apk_Management_KOPDES/src/View/mainView.java</file>
         </group>
     </open-files>
 </project-private>
