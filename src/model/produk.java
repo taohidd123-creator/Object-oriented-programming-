@@ -17,16 +17,16 @@ public class produk {
     private String namaProduk;
     private BigDecimal hargaProduk;
 
-    public produk(int id_produk, int id_kategori, String id_supplier, String namaProduk, BigDecimal hargaProduk) {
+    public produk(int id_produk, String namaProduk, int id_kategori, BigDecimal hargaProduk) {
         this.id_produk = id_produk;
-        this.id_kategori = id_kategori;
-        this.id_supplier = id_supplier;
         this.namaProduk = namaProduk;
+        this.id_kategori = id_kategori;
         this.hargaProduk = hargaProduk;
+       
     }
 
     
-       public int getId_produk() {
+    public int getId_produk() {
         return id_produk;
     }
 

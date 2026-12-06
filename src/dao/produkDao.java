@@ -30,10 +30,10 @@ public class produkDao {
             while (rs.next()) {
                 produk p = new produk(
                     rs.getInt("id_produk"),
-                    rs.getInt("id_kategori"),
-                    rs.getString("id_supplier"),
                     rs.getString("nama_produk"),
+                    rs.getInt("id_kategori"),
                     rs.getBigDecimal("harga")
+                   
                 );
 
                 list.add(p);
@@ -60,10 +60,10 @@ public class produkDao {
                 if (rs.next()) {
                     return new produk(
                         rs.getInt("id_produk"),
-                        rs.getInt("id_kategori"),
-                        rs.getString("id_supplier"),
                         rs.getString("nama_produk"),
+                        rs.getInt("id_kategori"),
                         rs.getBigDecimal("harga")
+                       
                     );
                 }
             }
@@ -79,16 +79,18 @@ public class produkDao {
     // Menambahkan produk
     public boolean insert(produk p) {
         String sql = "INSERT INTO produk "
-                   + "(id_kategori, id_supplier, nama_produk, harga) "
+                   + "(id_produk, nama_produk, id_kategori, harga) "
                    + "VALUES (?, ?, ?, ?)";
 
         try (Connection conn = koneksi.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
-
-            ps.setInt(1, p.getId_kategori());
-            ps.setString(2, p.getId_supplier());
-            ps.setString(3, p.getNamaProduk());
+            
+            ps.setInt(1, p.getId_produk());
+            ps.setString(2, p.getNamaProduk());
+            ps.setInt(3, p.getId_kategori());
             ps.setBigDecimal(4, p.getHargaProduk());
+            
+            
 
             return ps.executeUpdate() > 0;
 

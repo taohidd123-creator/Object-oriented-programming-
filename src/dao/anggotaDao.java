@@ -1,4 +1,4 @@
-/*
+ /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
@@ -21,15 +21,14 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class anggotaDao {
-
     public List<anggota> getAll() {
 
         List<anggota> data = new ArrayList<>();
 
         String sql = "SELECT * FROM anggota";
 
-        try (Connection conn = koneksi.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql);
+        try (Connection con = koneksi.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql);
              ResultSet rs = ps.executeQuery()) {
 
             while (rs.next()) {
@@ -54,11 +53,11 @@ public class anggotaDao {
     public boolean insert(anggota a) {
 
         String sql = "INSERT INTO anggota "
-                   + "(id_anggota, nama_anggota, alamat, no_telepon) "
+                   + "(id_anggota, nama_anggota, alamat, no_telp) "
                    + "VALUES (?, ?, ?, ?)";
 
-        try (Connection conn = koneksi.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
+        try (Connection con = koneksi.getConnection();
+     PreparedStatement ps = con.prepareStatement(sql))  {
 
             ps.setString(1, a.getId_anggota());
             ps.setString(2, a.getNamaAnggota());
@@ -80,8 +79,8 @@ public class anggotaDao {
                    + "nama_anggota = ?, alamat = ?, no_telepon = ? "
                    + "WHERE id_anggota = ?";
 
-        try (Connection conn = koneksi.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
+        try (Connection con = koneksi.getConnection();
+     PreparedStatement ps = con.prepareStatement(sql))  {
 
             ps.setString(1, a.getNamaAnggota());
             ps.setString(2, a.getAlamatAnggota());

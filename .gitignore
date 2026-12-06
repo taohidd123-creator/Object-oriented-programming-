@@ -1,1 +1,8 @@
+<<<<<<< HEAD
 /dist/
+=======
+build/
+dist/
+nbproject/private/
+AppData/
+>>>>>>> 7b61d6af282c6113a9331d273132479cb3c6d130
