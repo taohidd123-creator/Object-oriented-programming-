@@ -21,6 +21,10 @@ public class petugas {
         this.passwordPetugas = passwordPetugas;
     }
 
+    public petugas() {
+    }
+    
+
     public String getId_petugas() {
         return id_petugas;
     }

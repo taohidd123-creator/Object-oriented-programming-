@@ -4,6 +4,11 @@
  */
 package View;
 
+import javax.swing.JButton;
+import javax.swing.JTable;
+import javax.swing.JTextField;
+import Controller.petugasController;
+
 /**
  *
  * @author HYPE AMD
@@ -15,6 +20,7 @@ public class petugasView extends javax.swing.JPanel {
      */
     public petugasView() {
         initComponents();
+        new Controller.petugasController();
     }
 
     /**
@@ -268,4 +274,69 @@ public class petugasView extends javax.swing.JPanel {
     private javax.swing.JTextField txt_password_pet;
     private javax.swing.JTextField txt_username_pet;
     // End of variables declaration//GEN-END:variables
+
+    public JButton getBtn_hapus_petugas() {
+        return btn_hapus_petugas;
+    }
+
+    public void setBtn_hapus_petugas(JButton btn_hapus_petugas) {
+        this.btn_hapus_petugas = btn_hapus_petugas;
+    }
+
+    public JButton getBtn_simpan_petugas() {
+        return btn_simpan_petugas;
+    }
+
+    public void setBtn_simpan_petugas(JButton btn_simpan_petugas) {
+        this.btn_simpan_petugas = btn_simpan_petugas;
+    }
+
+    public JButton getBtn_ubah_petugas() {
+        return btn_ubah_petugas;
+    }
+
+    public void setBtn_ubah_petugas(JButton btn_ubah_petugas) {
+        this.btn_ubah_petugas = btn_ubah_petugas;
+    }
+
+    public JTable getTbl_petugas() {
+        return tbl_petugas;
+    }
+
+    public void setTbl_petugas(JTable tbl_petugas) {
+        this.tbl_petugas = tbl_petugas;
+    }
+
+    public JTextField getTxt_idpetugas() {
+        return txt_idpetugas;
+    }
+
+    public void setTxt_idpetugas(JTextField txt_idpetugas) {
+        this.txt_idpetugas = txt_idpetugas;
+    }
+
+    public JTextField getTxt_namapetugas() {
+        return txt_namapetugas;
+    }
+
+    public void setTxt_namapetugas(JTextField txt_namapetugas) {
+        this.txt_namapetugas = txt_namapetugas;
+    }
+
+    public JTextField getTxt_password_pet() {
+        return txt_password_pet;
+    }
+
+    public void setTxt_password_pet(JTextField txt_password_pet) {
+        this.txt_password_pet = txt_password_pet;
+    }
+
+    public JTextField getTxt_username_pet() {
+        return txt_username_pet;
+    }
+
+    public void setTxt_username_pet(JTextField txt_username_pet) {
+        this.txt_username_pet = txt_username_pet;
+    }
+
 }

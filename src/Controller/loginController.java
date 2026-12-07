@@ -1,14 +1,33 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package Controller;
 
-/**
- *
- * @author Hypernova
- */
-import.dao.petugasDao;
+import View.loginView;
+import dao.petugasDao;
+import model.petugas;
+import javax.swing.JOptionPane;
+import View.mainView;
+
+
 public class loginController {
-    private 
+    private loginView view;
+    private petugasDao dao;
+
+    public loginController(loginView view){
+        this.view = view;
+        dao = new petugasDao();
+    }
+    public void login(){
+        String username = view.getTxtusername().getText();
+        String password = view.getTxtpassword().getText();
+        if (username.isEmpty() || password.isEmpty()){
+            JOptionPane.showMessageDialog(null, "Username dan Password tidak boleh Kosong!");
+            return;
+        }
+        petugas p = dao.login(username, password);
+        if (p != null){
+            JOptionPane.showMessageDialog(null, "login Berhasil dan Selamat datang " + p.getNamaPetugas());
+            new mainView().setVisible(true);
+        } else {
+            JOptionPane.showMessageDialog(null, "Username dan Passowrd salah");
+        }
+    }
 }

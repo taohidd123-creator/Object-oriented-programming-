@@ -84,7 +84,11 @@ public class petugasDao {
 
         String sql = "INSERT INTO petugas "
                    + "(id_petugas, nama_petugas, username, password) "
+<<<<<<< HEAD
                    + "VALUES (?, ?, ?, ?, ?)";
+=======
+                   + "VALUES (?, ?, ?, ?)";
+>>>>>>> d9eefb209fb0b9f5fe0815b33bac85bbad6d1134
 
         try (Connection conn = koneksi.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
@@ -107,7 +111,7 @@ public class petugasDao {
 
         String sql = "UPDATE petugas SET "
                    + "nama_petugas = ?, username = ?, "
-                   + "password = ?, role = ? "
+                   + "password = ?"
                    + "WHERE id_petugas = ?";
 
         try (Connection conn = koneksi.getConnection();
