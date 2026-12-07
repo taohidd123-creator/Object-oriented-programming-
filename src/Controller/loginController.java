@@ -1,33 +1,36 @@
 package Controller;
 
 import View.loginView;
-import dao.petugasDao;
-import model.petugas;
-import javax.swing.JOptionPane;
 import View.mainView;
-
+import dao.petugasDao;
+import javax.swing.JOptionPane;
+import model.petugas;
 
 public class loginController {
-    private loginView view;
-    private petugasDao dao;
+    private final loginView view;
+    private final petugasDao dao;
 
-    public loginController(loginView view){
+    public loginController(loginView view) {
         this.view = view;
-        dao = new petugasDao();
+        this.dao = new petugasDao();
     }
-    public void login(){
-        String username = view.getTxtusername().getText();
-        String password = view.getTxtpassword().getText();
-        if (username.isEmpty() || password.isEmpty()){
-            JOptionPane.showMessageDialog(null, "Username dan Password tidak boleh Kosong!");
+
+    public void login() {
+        String username = view.getTxtusername().getText().trim();
+        String password = view.getTxtpassword().getText().trim();
+
+        if (username.isEmpty() || password.isEmpty()) {
+            JOptionPane.showMessageDialog(view, "Username dan Password tidak boleh kosong!");
             return;
         }
+
         petugas p = dao.login(username, password);
-        if (p != null){
-            JOptionPane.showMessageDialog(null, "login Berhasil dan Selamat datang " + p.getNamaPetugas());
+        if (p != null) {
+            JOptionPane.showMessageDialog(view, "Login berhasil! Selamat datang, " + p.getNamaPetugas());
             new mainView().setVisible(true);
+            view.dispose();
         } else {
-            JOptionPane.showMessageDialog(null, "Username dan Passowrd salah");
+            JOptionPane.showMessageDialog(view, "Username atau Password salah!");
         }
     }
 }

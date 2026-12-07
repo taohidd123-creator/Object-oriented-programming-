@@ -13,7 +13,6 @@ import java.math.BigDecimal;
 public class produk {
     private int id_produk;
     private int id_kategori;
-    private String id_supplier;
     private String namaProduk;
     private BigDecimal hargaProduk;
 
@@ -23,6 +22,14 @@ public class produk {
         this.id_kategori = id_kategori;
         this.hargaProduk = hargaProduk;
        
+    }
+
+    public produk() {
+    }
+    
+    @Override
+    public String toString(){
+        return namaProduk;
     }
 
     
@@ -42,13 +49,6 @@ public class produk {
         this.id_kategori = id_kategori;
     }
 
-    public String getId_supplier() {
-        return id_supplier;
-    }
-
-    public void setId_supplier(String id_supplier) {
-        this.id_supplier = id_supplier;
-    }
 
     public String getNamaProduk() {
         return namaProduk;

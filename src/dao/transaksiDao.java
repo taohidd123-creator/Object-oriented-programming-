@@ -18,5 +18,23 @@ import java.util.List;
 public class transaksiDao {
 
 
+public int getJumlahTransaksi() {
+    int jumlah = 0;
 
+    String sql = "SELECT COUNT(*) FROM transaksi";
+
+    try {
+        PreparedStatement ps = koneksi.getConnection().prepareStatement(sql);
+        ResultSet rs = ps.executeQuery();
+
+        if (rs.next()) {
+            jumlah = rs.getInt(1);
+        }
+
+    } catch (Exception e) {
+        System.out.println(e.getMessage());
+    }
+
+    return jumlah;
+}
 }

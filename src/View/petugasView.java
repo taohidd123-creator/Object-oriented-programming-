@@ -20,7 +20,7 @@ public class petugasView extends javax.swing.JPanel {
      */
     public petugasView() {
         initComponents();
-        new Controller.petugasController();
+        new Controller.petugasController(this);
     }
 
     /**

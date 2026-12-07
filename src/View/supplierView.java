@@ -15,7 +15,7 @@ public class supplierView extends javax.swing.JPanel {
      */
     public supplierView() {
         initComponents();
-        new Controller.supplierController();
+        new Controller.supplierController(this);
     }
 
     /**

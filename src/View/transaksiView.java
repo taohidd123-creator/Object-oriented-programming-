@@ -15,7 +15,7 @@ public class transaksiView extends javax.swing.JPanel {
      */
     public transaksiView() {
         initComponents();
-        new Controller.transaksiController();
+        new Controller.transaksiController(this);
     }
 
     /**

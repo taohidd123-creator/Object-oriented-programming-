@@ -32,17 +32,17 @@ public class kategoriController {
         tableModel = new DefaultTableModel(
             new Object[]{"NO", "ID Kategori", "Nama Kategori"}, 0
         );
-        view.getTabel_Kategori().setModel(tableModel);
+        view.getTbl_kategori().setModel(tableModel);
     }
 
     public void clearForm() {
-        view.getTxt_idKategori().setText("");
-        view.getTxt_namaKategori().setText("");
-        view.getTabel_Kategori().clearSelection();
+        view.getTxt_idkategori().setText("");
+        view.getTxt_namakategori().setText("");
+        view.getTbl_kategori().clearSelection();
     }
 
     public void tampilData() {
-        List<kategori> list = dao.getAllKategori();
+        List<kategori> list = dao.getAll();
         isiTabel(list);
     }
 
@@ -52,7 +52,7 @@ public class kategoriController {
         for (kategori k : list) {
             Object[] row = {
                 no++,
-                k.getIdKategori(),
+                k.getId_kategori(),
                 k.getNamaKategori()
             };
             tableModel.addRow(row);
@@ -60,20 +60,20 @@ public class kategoriController {
     }
 
     public void setTableClick() {
-        view.getTabel_Kategori().getSelectionModel().addListSelectionListener(e -> {
-            int row = view.getTabel_Kategori().getSelectedRow();
+        view.getTbl_kategori().getSelectionModel().addListSelectionListener(e -> {
+            int row = view.getTbl_kategori().getSelectedRow();
             if (row != -1) {
-                view.getTxt_idKategori().setText(tableModel.getValueAt(row, 1).toString());
-                view.getTxt_namaKategori().setText(tableModel.getValueAt(row, 2).toString());
+                view.getTxt_idkategori().setText(tableModel.getValueAt(row, 1).toString());
+                view.getTxt_namakategori().setText(tableModel.getValueAt(row, 2).toString());
             }
         });
     }
 
     public void setSearchListener() {
-        view.getTxt_cariKategori().addKeyListener(new KeyAdapter() {
+        view.getTxt_carikategori().addKeyListener(new KeyAdapter() {
             @Override
             public void keyReleased(KeyEvent e) {
-                String keyword = view.getTxt_cariKategori().getText();
+                String keyword = view.getTxt_carikategori().getText();
                 List<kategori> list = dao.cariKategori(keyword);
                 isiTabel(list);
             }
@@ -81,25 +81,57 @@ public class kategoriController {
     }
 
     public void simpanData() {
-        kategori k = new kategori();
-        k.setIdKategori(view.getTxt_idKategori().getText());
-        k.setNamaKategori(view.getTxt_namaKategori().getText());
+        String idText = view.getTxt_idkategori().getText().trim();
+        String nama = view.getTxt_namakategori().getText().trim();
 
-        if (dao.insert(k)) {
-            JOptionPane.showMessageDialog(view, "Data kategori tersimpan!");
-            tampilData();
-            clearForm();
-        } else {
-            JOptionPane.showMessageDialog(view, "Gagal menyimpan kategori");
+        if (idText.isEmpty() || nama.isEmpty()) {
+            JOptionPane.showMessageDialog(view, "ID Kategori dan Nama Kategori tidak boleh kosong!");
+            return;
+        }
+
+        try {
+            int idKategori = Integer.parseInt(idText);
+
+            kategori k = new kategori();
+            k.setId_kategori(idKategori);
+            k.setNamaKategori(nama);
+
+            if (dao.insert(k)) {
+                JOptionPane.showMessageDialog(view, "Data kategori tersimpan!");
+                tampilData();
+                clearForm();
+            } else {
+                JOptionPane.showMessageDialog(view, "Gagal menyimpan kategori");
+            }
+        } catch (NumberFormatException ex) {
+            JOptionPane.showMessageDialog(view, "ID Kategori harus berupa angka (integer)!");
         }
     }
 
     public void updateData() {
-        int baris = view.getTabel_Kategori().getSelectedRow();
-        if (baris != -1) {
+        int baris = view.getTbl_kategori().getSelectedRow();
+        String idText = view.getTxt_idkategori().getText().trim();
+        String nama = view.getTxt_namakategori().getText().trim();
+
+        if (baris == -1 && idText.isEmpty()) {
+            JOptionPane.showMessageDialog(view, "Pilih baris kategori atau isi ID kategori yang ingin diubah");
+            return;
+        }
+        if (nama.isEmpty()) {
+            JOptionPane.showMessageDialog(view, "Nama kategori tidak boleh kosong!");
+            return;
+        }
+
+        try {
+            if (idText.isEmpty() && baris != -1) {
+                idText = tableModel.getValueAt(baris, 1).toString().trim();
+            }
+
+            int idKategori = Integer.parseInt(idText);
+
             kategori k = new kategori();
-            k.setIdKategori(view.getTxt_idKategori().getText());
-            k.setNamaKategori(view.getTxt_namaKategori().getText());
+            k.setId_kategori(idKategori);
+            k.setNamaKategori(nama);
 
             if (dao.update(k)) {
                 JOptionPane.showMessageDialog(view, "Data kategori terupdate!");
@@ -108,15 +140,32 @@ public class kategoriController {
             } else {
                 JOptionPane.showMessageDialog(view, "Gagal mengupdate kategori");
             }
-        } else {
-            JOptionPane.showMessageDialog(view, "Pilih baris kategori yang ingin diubah");
+        } catch (NumberFormatException ex) {
+            JOptionPane.showMessageDialog(view, "ID Kategori harus berupa angka (integer)!");
         }
     }
 
     public void hapusData() {
-        int baris = view.getTabel_Kategori().getSelectedRow();
-        if (baris != -1) {
-            String id = tableModel.getValueAt(baris, 1).toString();
+        int baris = view.getTbl_kategori().getSelectedRow();
+        if (baris == -1) {
+            JOptionPane.showMessageDialog(view, "Pilih baris kategori yang ingin dihapus");
+            return;
+        }
+
+        int konfirmasi = JOptionPane.showConfirmDialog(
+            view,
+            "Yakin ingin menghapus data kategori ini?",
+            "Konfirmasi Hapus",
+            JOptionPane.YES_NO_OPTION
+        );
+        if (konfirmasi != JOptionPane.YES_OPTION) {
+            return;
+        }
+
+        try {
+            String idText = tableModel.getValueAt(baris, 1).toString().trim();
+            int id = Integer.parseInt(idText);
+
             if (dao.delete(id)) {
                 JOptionPane.showMessageDialog(view, "Data kategori dihapus!");
                 tampilData();
@@ -124,14 +173,14 @@ public class kategoriController {
             } else {
                 JOptionPane.showMessageDialog(view, "Gagal menghapus kategori");
             }
-        } else {
-            JOptionPane.showMessageDialog(view, "Pilih baris kategori yang ingin dihapus");
+        } catch (NumberFormatException ex) {
+            JOptionPane.showMessageDialog(view, "ID kategori tidak valid");
         }
     }
 
     public void setButtonListener() {
-        view.getBtn_simpan().addActionListener(e -> simpanData());
-        view.getBtn_ubah().addActionListener(e -> updateData());
-        view.getBtn_hapus().addActionListener(e -> hapusData());
+        view.getBtn_simpan_kategori().addActionListener(e -> simpanData());
+        view.getBtn_ubah_kategori().addActionListener(e -> updateData());
+        view.getBtn_hapus_kategori().addActionListener(e -> hapusData());
     }
 }

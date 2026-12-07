@@ -17,6 +17,9 @@ public class kategori {
     this.namaKategori = namaKategori;
     }
 
+    public kategori() {
+    }
+
     public int getId_kategori() {
         return id_kategori;
     }

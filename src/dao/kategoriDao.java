@@ -19,18 +19,17 @@ public class kategoriDao {
     public List<kategori> getAll() {
         List<kategori> list = new ArrayList<>();
 
-        String sql = "SELECT * FROM kategori";
+        String sql = "SELECT * FROM kategori Order by id_kategori ASC";
 
         try (Connection conn = koneksi.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql);
              ResultSet rs = ps.executeQuery()) {
 
             while (rs.next()) {
-                kategori k = new kategori(
-                    rs.getInt("id_kategori"),
-                    rs.getString("nama_kategori")
-                );
-
+                kategori k = new kategori();
+                    k.setId_kategori(rs.getInt("id_kategori"));
+                    k.setNamaKategori(rs.getString("nama_kategori"));
+          
                 list.add(k);
             }
 
@@ -126,5 +125,35 @@ public class kategoriDao {
                     + e.getMessage());
             return false;
         }
+    }
+    public List<kategori> cariKategori(String keyword) {
+        List<kategori> list = new ArrayList<>();
+        String kataKunci = (keyword == null) ? "" : keyword.trim();
+
+        String sql = "SELECT * FROM kategori "
+                   + "WHERE nama_kategori LIKE ? OR CAST(id_kategori AS CHAR) LIKE ? "
+                   + "ORDER BY id_kategori ASC";
+
+        try (Connection conn = koneksi.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            String pola = "%" + kataKunci + "%";
+            ps.setString(1, pola);
+            ps.setString(2, pola);
+
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    kategori k = new kategori();
+                    k.setId_kategori(rs.getInt("id_kategori"));
+                    k.setNamaKategori(rs.getString("nama_kategori"));
+                    list.add(k);
+                }
+            }
+
+        } catch (SQLException e) {
+            System.out.println("Gagal mencari data kategori: " + e.getMessage());
+        }
+
+        return list;
     }
 }

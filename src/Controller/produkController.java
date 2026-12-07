@@ -37,30 +37,30 @@ public class produkController {
         tableModel = new DefaultTableModel(
             new Object[]{"NO", "ID Produk", "Nama Produk", "Kategori", "Harga", "Stok"}, 0
         );
-        view.getTabel_Produk().setModel(tableModel);
+        view.getTbl_produk().setModel(tableModel);
     }
 
     public void loadComboKategori() {
         view.getCmb_kategori().removeAllItems();
-        List<kategori> listKat = katDao.getAllKategori();
+        List<kategori> listKat = katDao.getAll();
         for (kategori k : listKat) {
             view.getCmb_kategori().addItem(k.getNamaKategori());
         }
     }
 
     public void clearForm() {
-        view.getTxt_idProduk().setText("");
-        view.getTxt_namaProduk().setText("");
+        view.getTxt_idproduk().setText("");
+        view.getTxt_namaproduk().setText("");
         if (view.getCmb_kategori().getItemCount() > 0) {
             view.getCmb_kategori().setSelectedIndex(0);
         }
         view.getTxt_harga().setText("");
-        view.getTxt_stok().setText("");
-        view.getTabel_Produk().clearSelection();
+        view.getTxt_cariprodk().setText("");
+        view.getTbl_produk().clearSelection();
     }
 
     public void tampilData() {
-        List<produk> list = dao.getAllProduk();
+        List<produk> list = dao.getAll();
         isiTabel(list);
     }
 
@@ -70,11 +70,10 @@ public class produkController {
         for (produk p : list) {
             Object[] row = {
                 no++,
-                p.getIdProduk(),
+                p.getId_produk(),
                 p.getNamaProduk(),
-                p.getKategori(),
-                p.getHarga(),
-                p.getStok()
+                p.getId_kategori(),
+                p.getHargaProduk()
             };
             tableModel.addRow(row);
         }
@@ -94,11 +93,11 @@ public class produkController {
     }
 
     public void setSearchListener() {
-        view.getTxt_cariProduk().addKeyListener(new KeyAdapter() {
+        view.getTxt_cariprodk().addKeyListener(new KeyAdapter() {
             @Override
             public void keyReleased(KeyEvent e) {
-                String keyword = view.getTxt_cariProduk().getText();
-                List<produk> list = dao.cariProduk(keyword);
+                String keyword = view.getTxt_cariprodk().getText();
+                List<produk> list = dao.cariprodk(keyword);
                 isiTabel(list);
             }
         });
@@ -160,8 +159,8 @@ public class produkController {
     }
 
     public void setButtonListener() {
-        view.getBtn_simpan().addActionListener(e -> simpanData());
-        view.getBtn_ubah().addActionListener(e -> updateData());
-        view.getBtn_hapus().addActionListener(e -> hapusData());
+        view.getBtn_simpan_produk().addActionListener(e -> simpanData());
+        view.getBtn_ubah_produk().addActionListener(e -> updateData());
+        view.getBtn_hapus_produk().addActionListener(e -> hapusData());
     }
 }

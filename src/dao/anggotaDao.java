@@ -142,4 +142,23 @@ public class anggotaDao {
 
         return null;
     }
+    public int getJumlahAnggota() {
+    int jumlah = 0;
+
+    String sql = "SELECT COUNT(*) FROM anggota";
+
+    try {
+        PreparedStatement ps = koneksi.getConnection().prepareStatement(sql);
+        ResultSet rs = ps.executeQuery();
+
+        if (rs.next()) {
+            jumlah = rs.getInt(1);
+        }
+
+    } catch (Exception e) {
+        System.out.println(e.getMessage());
+    }
+
+    return jumlah;
+}
 }

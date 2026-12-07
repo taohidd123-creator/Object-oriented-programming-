@@ -4,112 +4,401 @@
  */
 package Controller;
 
-import model.stok;
-import dao.stokDao;
 import View.stokView;
-import java.text.SimpleDateFormat;
-import java.util.Date;
+import model.stok;
+import model.produk;
+
+import dao.stokDao;
+import dao.produkDao;
+
+import java.sql.Date;
 import java.util.List;
+import java.util.ArrayList;
+
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 
 public class stokController {
+
     private stokView view;
-    private DefaultTableModel tableModel;
-    private stokDao dao;
-    private SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
+    private stokDao stokDao;
+    private produkDao produkDao;
 
-    public stokController(stokView v) {
-        this.view = v;
-        this.dao = new stokDao();
-        initTableModel();
-        tampilData();
-        setTableClick();
-        setButtonListener();
+    // Menyimpan ID stok sesuai urutan baris JTable
+    private List<Integer> daftarIdStok = new ArrayList<>();
+
+    public stokController(stokView view) {
+        this.view = view;
+        this.stokDao = new stokDao();
+        this.produkDao = new produkDao();
+
+        // Hubungkan tombol dengan method
+        initAction();
+
+        // Tampilkan produk dan data stok
+        tampilComboProduk();
+        tampilDataStok();
     }
 
-    private void initTableModel() {
-        tableModel = new DefaultTableModel(
-            new Object[]{"NO", "ID Produk", "Jumlah", "Tanggal"}, 0
-        );
-        view.getTabel_Stok().setModel(tableModel);
+    // ================= ACTION BUTTON =================
+
+    private void initAction() {
+
+        view.getBtn_simpan_stok().addActionListener(e -> simpan());
+
+        view.getBtn_ubah_stok().addActionListener(e -> ubah());
+
+    
+
+        view.getTbl_stok().getSelectionModel()
+                .addListSelectionListener(e -> {
+
+                    if (!e.getValueIsAdjusting()) {
+                        pilihDataTabel();
+                    }
+                });
     }
 
-    public void clearForm() {
-        view.getTxt_idProduk().setText("");
-        view.getTxt_jumlahStok().setText("");
-        view.getDate_tanggal().setDate(new Date());
-        view.getTabel_Stok().clearSelection();
-    }
+    // ================= COMBOBOX PRODUK =================
 
-    public void tampilData() {
-        List<stok> list = dao.getAllStok();
-        tableModel.setRowCount(0);
-        int no = 1;
-        for (stok s : list) {
-            Object[] row = {
-                no++,
-                s.getIdProduk(),
-                s.getJumlah(),
-                s.getTanggal()
-            };
-            tableModel.addRow(row);
+    private void tampilComboProduk() {
+
+        view.getCmb_produk().removeAllItems();
+
+        List<produk> daftarProduk = produkDao.getAll();
+
+        for (produk p : daftarProduk) {
+            view.getCmb_produk().addItem(p.getNamaProduk());
         }
+
+        view.getCmb_produk().setSelectedIndex(-1);
     }
 
-    public void setTableClick() {
-        view.getTabel_Stok().getSelectionModel().addListSelectionListener(e -> {
-            int row = view.getTabel_Stok().getSelectedRow();
-            if (row != -1) {
-                view.getTxt_idProduk().setText(tableModel.getValueAt(row, 1).toString());
-                view.getTxt_jumlahStok().setText(tableModel.getValueAt(row, 2).toString());
-                try {
-                    Date tgl = sdf.parse(tableModel.getValueAt(row, 3).toString());
-                    view.getDate_tanggal().setDate(tgl);
-                } catch (Exception ex) {
-                    view.getDate_tanggal().setDate(null);
-                }
-            }
+    // ================= TAMPIL DATA STOK =================
+
+    private void tampilDataStok() {
+
+    DefaultTableModel model =
+            (DefaultTableModel) view.getTbl_stok().getModel();
+
+    model.setRowCount(0);
+    daftarIdStok.clear();
+
+    List<Object[]> data = stokDao.getDataTabel();
+
+    int no = 1;
+
+    for (Object[] row : data) {
+
+        int idStok = ((Number) row[0]).intValue();
+        String namaProduk = String.valueOf(row[1]);
+        int jumlah = ((Number) row[2]).intValue();
+        Object tanggal = row[3];
+
+        daftarIdStok.add(idStok);
+
+        model.addRow(new Object[]{
+            no++,
+            namaProduk,
+            jumlah,
+            tanggal
         });
     }
+}
 
-    public void simpanData() {
-        stok s = new stok();
-        s.setIdProduk(view.getTxt_idProduk().getText());
-        s.setJumlah(Integer.parseInt(view.getTxt_jumlahStok().getText()));
-        s.setTanggal(sdf.format(view.getDate_tanggal().getDate()));
+    private void simpan() {
 
-        if (dao.insert(s)) {
-            JOptionPane.showMessageDialog(view, "Data stok tersimpan!");
-            tampilData();
-            clearForm();
-        } else {
-            JOptionPane.showMessageDialog(view, "Gagal menyimpan stok");
-        }
-    }
+        try {
 
-    public void updateData() {
-        int baris = view.getTabel_Stok().getSelectedRow();
-        if (baris != -1) {
-            stok s = new stok();
-            s.setIdProduk(view.getTxt_idProduk().getText());
-            s.setJumlah(Integer.parseInt(view.getTxt_jumlahStok().getText()));
-            s.setTanggal(sdf.format(view.getDate_tanggal().getDate()));
+            produk p = (produk) view.getCmb_produk()
+                    .getSelectedItem();
 
-            if (dao.update(s)) {
-                JOptionPane.showMessageDialog(view, "Data stok terupdate!");
-                tampilData();
-                clearForm();
-            } else {
-                JOptionPane.showMessageDialog(view, "Gagal mengupdate stok");
+            if (p == null) {
+                JOptionPane.showMessageDialog(
+                        view,
+                        "Silakan pilih produk terlebih dahulu!"
+                );
+                return;
             }
-        } else {
-            JOptionPane.showMessageDialog(view, "Pilih baris data stok yang ingin diubah");
+
+            String jumlahText = view.getTxt_jumlahstok()
+                    .getText().trim();
+
+            if (jumlahText.isEmpty()) {
+                JOptionPane.showMessageDialog(
+                        view,
+                        "Jumlah stok belum diisi!"
+                );
+                return;
+            }
+
+            int jumlah = Integer.parseInt(jumlahText);
+
+            if (jumlah <= 0) {
+                JOptionPane.showMessageDialog(
+                        view,
+                        "Jumlah stok harus lebih dari 0!"
+                );
+                return;
+            }
+
+            java.util.Date tanggal =
+                    view.getTxt_tanggalStok().getDate();
+
+            if (tanggal == null) {
+                JOptionPane.showMessageDialog(
+                        view,
+                        "Tanggal stok belum dipilih!"
+                );
+                return;
+            }
+
+            Date tanggalSQL = new Date(tanggal.getTime());
+
+            stok s = new stok(
+                    0,
+                    p.getId_produk(),
+                    jumlah,
+                    tanggalSQL
+            );
+
+            if (stokDao.insert(s)) {
+
+                JOptionPane.showMessageDialog(
+                        view,
+                        "Data stok berhasil disimpan!"
+                );
+
+                tampilDataStok();
+                reset();
+
+            } else {
+
+                JOptionPane.showMessageDialog(
+                        view,
+                        "Data stok gagal disimpan!"
+                );
+            }
+
+        } catch (NumberFormatException e) {
+
+            JOptionPane.showMessageDialog(
+                    view,
+                    "Jumlah stok harus berupa angka!"
+            );
         }
     }
 
-    public void setButtonListener() {
-        view.getBtn_simpan().addActionListener(e -> simpanData());
-        view.getBtn_ubah().addActionListener(e -> updateData());
+    // MENCARI PRODUK BERDASARKAN NAMA
+private produk cariProduk(String namaProduk) {
+
+    List<produk> daftarProduk = produkDao.getAll();
+
+    for (produk p : daftarProduk) {
+
+        if (p.getNamaProduk().equals(namaProduk)) {
+            return p;
+        }
+    }
+
+    return null;
+}
+
+    private void pilihDataTabel() {
+
+        int baris = view.getTbl_stok().getSelectedRow();
+
+        if (baris == -1) {
+            return;
+        }
+
+        int idStok = daftarIdStok.get(baris);
+
+        stok s = stokDao.getById(idStok);
+
+        if (s == null) {
+            return;
+        }
+
+        // Pilih produk sesuai ID
+        for (int i = 0;
+                i < view.getCmb_produk().getItemCount();
+                i++) {
+            
+            String namaProduk = view.getCmb_produk().getItemAt(i);
+            produk p = cariProduk(namaProduk);
+
+            if (p.getId_produk() == s.getId_produk()) {
+                view.getCmb_produk().setSelectedIndex(i);
+                break;
+            }
+        }
+
+        view.getTxt_jumlahstok().setText(
+                String.valueOf(s.getJumlahStok())
+        );
+
+        if (s.getTanggal() != null) {
+            view.getTxt_tanggalStok().setDate(
+                    new java.util.Date(
+                            s.getTanggal().getTime()
+                    )
+            );
+        }
+    }
+
+    // ================= UBAH =================
+
+    private void ubah() {
+
+        int baris = view.getTbl_stok().getSelectedRow();
+
+        if (baris == -1) {
+            JOptionPane.showMessageDialog(
+                    view,
+                    "Pilih data stok yang ingin diubah!"
+            );
+            return;
+        }
+
+        try {
+
+            produk p = (produk) view.getCmb_produk()
+                    .getSelectedItem();
+
+            if (p == null) {
+                JOptionPane.showMessageDialog(
+                        view,
+                        "Silakan pilih produk!"
+                );
+                return;
+            }
+
+            String jumlahText = view.getTxt_jumlahstok()
+                    .getText().trim();
+
+            if (jumlahText.isEmpty()) {
+                JOptionPane.showMessageDialog(
+                        view,
+                        "Jumlah stok belum diisi!"
+                );
+                return;
+            }
+
+            int jumlah = Integer.parseInt(jumlahText);
+
+            if (jumlah <= 0) {
+                JOptionPane.showMessageDialog(
+                        view,
+                        "Jumlah stok harus lebih dari 0!"
+                );
+                return;
+            }
+
+            java.util.Date tanggal =
+                    view.getTxt_tanggalStok().getDate();
+
+            if (tanggal == null) {
+                JOptionPane.showMessageDialog(
+                        view,
+                        "Tanggal stok belum dipilih!"
+                );
+                return;
+            }
+
+            int idStok = daftarIdStok.get(baris);
+
+            Date tanggalSQL = new Date(tanggal.getTime());
+
+            stok s = new stok(
+                    idStok,
+                    p.getId_produk(),
+                    jumlah,
+                    tanggalSQL
+            );
+
+            if (stokDao.update(s)) {
+
+                JOptionPane.showMessageDialog(
+                        view,
+                        "Data stok berhasil diubah!"
+                );
+
+                tampilDataStok();
+                reset();
+
+            } else {
+
+                JOptionPane.showMessageDialog(
+                        view,
+                        "Data stok gagal diubah!"
+                );
+            }
+
+        } catch (NumberFormatException e) {
+
+            JOptionPane.showMessageDialog(
+                    view,
+                    "Jumlah stok harus berupa angka!"
+            );
+        }
+    }
+
+    // ================= HAPUS =================
+
+    private void hapus() {
+
+        int baris = view.getTbl_stok().getSelectedRow();
+
+        if (baris == -1) {
+            JOptionPane.showMessageDialog(
+                    view,
+                    "Pilih data stok yang ingin dihapus!"
+            );
+            return;
+        }
+
+        int konfirmasi = JOptionPane.showConfirmDialog(
+                view,
+                "Yakin ingin menghapus data stok ini?",
+                "Konfirmasi Hapus",
+                JOptionPane.YES_NO_OPTION
+        );
+
+        if (konfirmasi == JOptionPane.YES_OPTION) {
+
+            int idStok = daftarIdStok.get(baris);
+
+            if (stokDao.delete(idStok)) {
+
+                JOptionPane.showMessageDialog(
+                        view,
+                        "Data stok berhasil dihapus!"
+                );
+
+                tampilDataStok();
+                reset();
+
+            } else {
+
+                JOptionPane.showMessageDialog(
+                        view,
+                        "Data stok gagal dihapus!"
+                );
+            }
+        }
+    }
+
+    // ================= RESET =================
+
+    private void reset() {
+
+        view.getCmb_produk().setSelectedIndex(-1);
+
+        view.getTxt_jumlahstok().setText("");
+
+        view.getTxt_tanggalStok().setDate(null);
+
+        view.getTbl_stok().clearSelection();
     }
 }

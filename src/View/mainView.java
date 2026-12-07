@@ -5,6 +5,7 @@
 package View;
 
 import Controller.mainController;
+import javax.swing.JLabel;
 
 public class mainView extends javax.swing.JFrame {
     
@@ -47,15 +48,15 @@ public class mainView extends javax.swing.JFrame {
         jLabel4 = new javax.swing.JLabel();
         jPanel3 = new RoundedPanel();
         jLabel5 = new javax.swing.JLabel();
-        jLabel8 = new javax.swing.JLabel();
+        lbl_jumlahProduk = new javax.swing.JLabel();
         jLabel1 = new javax.swing.JLabel();
         jPanel5 = new RoundedPanel();
         jLabel7 = new javax.swing.JLabel();
-        jLabel10 = new javax.swing.JLabel();
+        lbl_jumlahTransaksi = new javax.swing.JLabel();
         jLabel11 = new javax.swing.JLabel();
         jPanel6 = new RoundedPanel();
         jLabel6 = new javax.swing.JLabel();
-        jLabel9 = new javax.swing.JLabel();
+        lbl_jumlahAnggota = new javax.swing.JLabel();
         jLabel12 = new javax.swing.JLabel();
         jPanel4 = new WavePanel();
 
@@ -212,9 +213,9 @@ public class mainView extends javax.swing.JFrame {
         jLabel5.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel5.setText("PRODUK");
 
-        jLabel8.setFont(new java.awt.Font("Segoe UI Emoji", 1, 56)); // NOI18N
-        jLabel8.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel8.setText("0");
+        lbl_jumlahProduk.setFont(new java.awt.Font("Segoe UI Emoji", 1, 56)); // NOI18N
+        lbl_jumlahProduk.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lbl_jumlahProduk.setText("0");
 
         jLabel1.setBackground(new java.awt.Color(255, 255, 255));
         jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -228,7 +229,7 @@ public class mainView extends javax.swing.JFrame {
                 .addContainerGap()
                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                     .addComponent(jLabel1, javax.swing.GroupLayout.DEFAULT_SIZE, 194, Short.MAX_VALUE)
-                    .addComponent(jLabel8, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(lbl_jumlahProduk, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(jLabel5, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addContainerGap())
         );
@@ -240,7 +241,7 @@ public class mainView extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jLabel8, javax.swing.GroupLayout.PREFERRED_SIZE, 72, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(lbl_jumlahProduk, javax.swing.GroupLayout.PREFERRED_SIZE, 72, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
         );
 
@@ -255,9 +256,9 @@ public class mainView extends javax.swing.JFrame {
         jLabel7.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel7.setText("TRANSKSI");
 
-        jLabel10.setFont(new java.awt.Font("Segoe UI Emoji", 1, 56)); // NOI18N
-        jLabel10.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel10.setText("0");
+        lbl_jumlahTransaksi.setFont(new java.awt.Font("Segoe UI Emoji", 1, 56)); // NOI18N
+        lbl_jumlahTransaksi.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lbl_jumlahTransaksi.setText("0");
 
         jLabel11.setBackground(new java.awt.Color(255, 255, 255));
         jLabel11.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -271,7 +272,7 @@ public class mainView extends javax.swing.JFrame {
                 .addContainerGap()
                 .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                     .addComponent(jLabel7, javax.swing.GroupLayout.DEFAULT_SIZE, 194, Short.MAX_VALUE)
-                    .addComponent(jLabel10, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(lbl_jumlahTransaksi, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(jLabel11, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addContainerGap())
         );
@@ -283,7 +284,7 @@ public class mainView extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jLabel7, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jLabel10)
+                .addComponent(lbl_jumlahTransaksi)
                 .addContainerGap())
         );
 
@@ -297,9 +298,9 @@ public class mainView extends javax.swing.JFrame {
         jLabel6.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel6.setText("ORANG");
 
-        jLabel9.setFont(new java.awt.Font("Segoe UI Emoji", 1, 56)); // NOI18N
-        jLabel9.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel9.setText("0");
+        lbl_jumlahAnggota.setFont(new java.awt.Font("Segoe UI Emoji", 1, 56)); // NOI18N
+        lbl_jumlahAnggota.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lbl_jumlahAnggota.setText("0");
 
         jLabel12.setBackground(new java.awt.Color(255, 255, 255));
         jLabel12.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -313,7 +314,7 @@ public class mainView extends javax.swing.JFrame {
                 .addContainerGap()
                 .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jLabel6, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jLabel9, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(lbl_jumlahAnggota, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(jLabel12, javax.swing.GroupLayout.DEFAULT_SIZE, 194, Short.MAX_VALUE))
                 .addContainerGap())
         );
@@ -325,7 +326,7 @@ public class mainView extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jLabel9, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(lbl_jumlahAnggota, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
         );
 
@@ -454,7 +455,6 @@ public class mainView extends javax.swing.JFrame {
     private javax.swing.JButton btn_supplier;
     private javax.swing.JButton btn_transaksi;
     private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel11;
     private javax.swing.JLabel jLabel12;
     private javax.swing.JLabel jLabel2;
@@ -463,13 +463,39 @@ public class mainView extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
     private javax.swing.JLabel jLabel7;
-    private javax.swing.JLabel jLabel8;
-    private javax.swing.JLabel jLabel9;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
     private javax.swing.JPanel jPanel4;
     private javax.swing.JPanel jPanel5;
     private javax.swing.JPanel jPanel6;
+    private javax.swing.JLabel lbl_jumlahAnggota;
+    private javax.swing.JLabel lbl_jumlahProduk;
+    private javax.swing.JLabel lbl_jumlahTransaksi;
     // End of variables declaration//GEN-END:variables
+
+    public JLabel getLbl_jumlahAnggota() {
+        return lbl_jumlahAnggota;
+    }
+
+    public void setLbl_jumlahAnggota(JLabel lbl_jumlahAnggota) {
+        this.lbl_jumlahAnggota = lbl_jumlahAnggota;
+    }
+
+    public JLabel getLbl_jumlahProduk() {
+        return lbl_jumlahProduk;
+    }
+
+    public void setLbl_jumlahProduk(JLabel lbl_jumlahProduk) {
+        this.lbl_jumlahProduk = lbl_jumlahProduk;
+    }
+
+    public JLabel getLbl_jumlahTransaksi() {
+        return lbl_jumlahTransaksi;
+    }
+
+    public void setLbl_jumlahTransaksi(JLabel lbl_jumlahTransaksi) {
+        this.lbl_jumlahTransaksi = lbl_jumlahTransaksi;
+    }
+
 }

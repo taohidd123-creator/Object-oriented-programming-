@@ -21,6 +21,9 @@ public class anggota {
         this.noTelp = noTelp;
     }
 
+    public anggota() {
+    }
+
     public String getId_anggota() {
         return id_anggota;
     }

@@ -9,6 +9,10 @@ import java.awt.BorderLayout;
 import java.awt.Component;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
+import dao.produkDao;
+import dao.anggotaDao;
+import dao.transaksiDao;
+import model.transaksi;
 
 public class mainController {
     private final mainView view;
@@ -31,14 +35,20 @@ public class mainController {
     }
 
     private void gantiHalaman(JPanel halamanBaru) {
+        if (panelUtama == null || halamanBaru == null) {
+        return;
+    }
+        
         panelUtama.removeAll();
         panelUtama.setLayout(new BorderLayout());
         panelUtama.add(halamanBaru, BorderLayout.CENTER);
         panelUtama.revalidate();
         panelUtama.repaint();
+        updateDashboard();
     }
 
     public void tampilDashboard() {
+         updateDashboard();
         gantiHalaman(dashboardPanel);
     }
 
@@ -87,4 +97,17 @@ public class mainController {
             view.dispose();
         }
     }
+    private void updateDashboard() {
+        
+    produkDao daoP = new produkDao();
+    anggotaDao daoA = new anggotaDao();
+    transaksiDao daoT = new transaksiDao();
+    int produk = daoP.getJumlahProduk();
+    int anggota = daoA.getJumlahAnggota();
+    int transaksi = daoT.getJumlahTransaksi();
+
+    view.getLbl_jumlahProduk().setText(String.valueOf(produk));
+    view.getLbl_jumlahAnggota().setText(String.valueOf(anggota));
+    view.getLbl_jumlahTransaksi().setText(String.valueOf(transaksi));
+}
 }
