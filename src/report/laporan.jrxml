@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Template laporan UMUM (satu desain untuk semua laporan).
+  Diisi dari laporanController lewat parameter:
+    JUDUL, PERIODE_LABEL, RINGKASAN (boleh kosong), H1..H5 (nama kolom; kolom kosong tidak dicetak)
+  dan data berupa field c1..c5.
+-->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="laporan" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20">
+	<parameter name="JUDUL" class="java.lang.String"><defaultValueExpression><![CDATA["LAPORAN"]]></defaultValueExpression></parameter>
+	<parameter name="PERIODE_LABEL" class="java.lang.String"><defaultValueExpression><![CDATA[""]]></defaultValueExpression></parameter>
+	<parameter name="RINGKASAN" class="java.lang.String"><defaultValueExpression><![CDATA[""]]></defaultValueExpression></parameter>
+	<parameter name="H1" class="java.lang.String"><defaultValueExpression><![CDATA[""]]></defaultValueExpression></parameter>
+	<parameter name="H2" class="java.lang.String"><defaultValueExpression><![CDATA[""]]></defaultValueExpression></parameter>
+	<parameter name="H3" class="java.lang.String"><defaultValueExpression><![CDATA[""]]></defaultValueExpression></parameter>
+	<parameter name="H4" class="java.lang.String"><defaultValueExpression><![CDATA[""]]></defaultValueExpression></parameter>
+	<parameter name="H5" class="java.lang.String"><defaultValueExpression><![CDATA[""]]></defaultValueExpression></parameter>
+	<field name="c1" class="java.lang.String"/>
+	<field name="c2" class="java.lang.String"/>
+	<field name="c3" class="java.lang.String"/>
+	<field name="c4" class="java.lang.String"/>
+	<field name="c5" class="java.lang.String"/>
+	<title>
+		<band height="62" splitType="Stretch">
+			<textField>
+				<reportElement x="0" y="0" width="555" height="26"/>
+				<textElement textAlignment="Center"><font fontName="SansSerif" size="16" isBold="true"/></textElement>
+				<textFieldExpression><![CDATA[$P{JUDUL}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="0" y="26" width="555" height="18"/>
+				<textElement textAlignment="Center"><font fontName="SansSerif" size="12"/></textElement>
+				<text><![CDATA[KOPERASI DESA (KOPDES)]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="0" y="44" width="555" height="18">
+					<printWhenExpression><![CDATA[!$P{PERIODE_LABEL}.isEmpty()]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Center"><font fontName="SansSerif" size="11"/></textElement>
+				<textFieldExpression><![CDATA["Periode: " + $P{PERIODE_LABEL}]]></textFieldExpression>
+			</textField>
+		</band>
+	</title>
+	<pageHeader>
+		<band height="22" splitType="Stretch">
+			<textField>
+				<reportElement x="0" y="0" width="555" height="20"/>
+				<textElement textAlignment="Right"><font fontName="SansSerif" size="9" isItalic="true"/></textElement>
+				<textFieldExpression><![CDATA["Tanggal Cetak: " + new java.text.SimpleDateFormat("dd-MM-yyyy HH:mm:ss").format(new java.util.Date())]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageHeader>
+	<columnHeader>
+		<band height="22" splitType="Stretch">
+			<textField>
+				<reportElement x="0" y="0" width="111" height="22">
+					<printWhenExpression><![CDATA[!$P{H1}.isEmpty()]]></printWhenExpression>
+				</reportElement>
+				<box leftPadding="4" rightPadding="4"><bottomPen lineWidth="1.0"/></box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"><font fontName="SansSerif" size="11" isBold="true"/></textElement>
+				<textFieldExpression><![CDATA[$P{H1}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="111" y="0" width="111" height="22">
+					<printWhenExpression><![CDATA[!$P{H2}.isEmpty()]]></printWhenExpression>
+				</reportElement>
+				<box leftPadding="4" rightPadding="4"><bottomPen lineWidth="1.0"/></box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"><font fontName="SansSerif" size="11" isBold="true"/></textElement>
+				<textFieldExpression><![CDATA[$P{H2}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="222" y="0" width="111" height="22">
+					<printWhenExpression><![CDATA[!$P{H3}.isEmpty()]]></printWhenExpression>
+				</reportElement>
+				<box leftPadding="4" rightPadding="4"><bottomPen lineWidth="1.0"/></box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"><font fontName="SansSerif" size="11" isBold="true"/></textElement>
+				<textFieldExpression><![CDATA[$P{H3}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="333" y="0" width="111" height="22">
+					<printWhenExpression><![CDATA[!$P{H4}.isEmpty()]]></printWhenExpression>
+				</reportElement>
+				<box leftPadding="4" rightPadding="4"><bottomPen lineWidth="1.0"/></box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"><font fontName="SansSerif" size="11" isBold="true"/></textElement>
+				<textFieldExpression><![CDATA[$P{H4}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="444" y="0" width="111" height="22">
+					<printWhenExpression><![CDATA[!$P{H5}.isEmpty()]]></printWhenExpression>
+				</reportElement>
+				<box leftPadding="4" rightPadding="4"><bottomPen lineWidth="1.0"/></box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"><font fontName="SansSerif" size="11" isBold="true"/></textElement>
+				<textFieldExpression><![CDATA[$P{H5}]]></textFieldExpression>
+			</textField>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="20" splitType="Stretch">
+			<textField isBlankWhenNull="true">
+				<reportElement x="0" y="0" width="111" height="20">
+					<printWhenExpression><![CDATA[!$P{H1}.isEmpty()]]></printWhenExpression>
+				</reportElement>
+				<box leftPadding="4" rightPadding="4"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"><font fontName="SansSerif" size="11"/></textElement>
+				<textFieldExpression><![CDATA[$F{c1}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="111" y="0" width="111" height="20">
+					<printWhenExpression><![CDATA[!$P{H2}.isEmpty()]]></printWhenExpression>
+				</reportElement>
+				<box leftPadding="4" rightPadding="4"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"><font fontName="SansSerif" size="11"/></textElement>
+				<textFieldExpression><![CDATA[$F{c2}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="222" y="0" width="111" height="20">
+					<printWhenExpression><![CDATA[!$P{H3}.isEmpty()]]></printWhenExpression>
+				</reportElement>
+				<box leftPadding="4" rightPadding="4"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"><font fontName="SansSerif" size="11"/></textElement>
+				<textFieldExpression><![CDATA[$F{c3}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="333" y="0" width="111" height="20">
+					<printWhenExpression><![CDATA[!$P{H4}.isEmpty()]]></printWhenExpression>
+				</reportElement>
+				<box leftPadding="4" rightPadding="4"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"><font fontName="SansSerif" size="11"/></textElement>
+				<textFieldExpression><![CDATA[$F{c4}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="444" y="0" width="111" height="20">
+					<printWhenExpression><![CDATA[!$P{H5}.isEmpty()]]></printWhenExpression>
+				</reportElement>
+				<box leftPadding="4" rightPadding="4"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"><font fontName="SansSerif" size="11"/></textElement>
+				<textFieldExpression><![CDATA[$F{c5}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<pageFooter>
+		<band height="24" splitType="Stretch">
+			<textField>
+				<reportElement x="0" y="4" width="555" height="18"/>
+				<textElement textAlignment="Center"><font fontName="SansSerif" size="10"/></textElement>
+				<textFieldExpression><![CDATA["Halaman " + $V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+	<summary>
+		<band height="30" splitType="Stretch">
+			<textField>
+				<reportElement x="0" y="6" width="555" height="20">
+					<printWhenExpression><![CDATA[!$P{RINGKASAN}.isEmpty()]]></printWhenExpression>
+				</reportElement>
+				<box rightPadding="4"><topPen lineWidth="1.0"/></box>
+				<textElement textAlignment="Right" verticalAlignment="Middle"><font fontName="SansSerif" size="11" isBold="true"/></textElement>
+				<textFieldExpression><![CDATA[$P{RINGKASAN}]]></textFieldExpression>
+			</textField>
+		</band>
+	</summary>
+</jasperReport>

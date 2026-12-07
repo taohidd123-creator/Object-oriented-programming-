@@ -5,45 +5,71 @@
 package Controller;
 
 import dao.laporanDao;
+import dao.produkDao;
+import model.produk;
 import View.laporanView;
-import java.text.MessageFormat;
+import java.io.InputStream;
+import java.math.BigDecimal;
+import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
+import java.util.Collection;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
+import java.util.Map;
 import javax.swing.JOptionPane;
-import javax.swing.JTable;
 import javax.swing.table.DefaultTableModel;
+import net.sf.jasperreports.engine.JasperCompileManager;
+import net.sf.jasperreports.engine.JasperFillManager;
+import net.sf.jasperreports.engine.JasperPrint;
+import net.sf.jasperreports.engine.JasperReport;
+import net.sf.jasperreports.engine.data.JRMapCollectionDataSource;
+import net.sf.jasperreports.view.JasperViewer;
 
+/**
+ * Semua laporan memakai SATU template: /report/laporan.jrxml.
+ * Cara menambah laporan baru:
+ *   1. tambahkan nama jenisnya di JENIS_LAPORAN,
+ *   2. tambahkan satu "case" di isiTabel() yang mengisi tabel (maksimal 5 kolom).
+ * Judul, nama kolom, dan isi laporan otomatis mengikuti tabel yang tampil di layar.
+ */
 public class laporanController {
     private static final String[] NAMA_BULAN = {
         "Januari", "Februari", "Maret", "April", "Mei", "Juni",
         "Juli", "Agustus", "September", "Oktober", "November", "Desember"
     };
 
+    // Nama jenis laporan di combo box (judul = "LAPORAN " + nama ini)
+    private static final String[] JENIS_LAPORAN = {"Transaksi", "Stok Produk", "Produk"};
+    private static final int TRANSAKSI = 0, STOK = 1, PRODUK = 2;
+
+    private static final int MAKS_KOLOM = 5;
+
     private laporanView view;
     private DefaultTableModel tableModel;
     private laporanDao dao;
+    private produkDao prodDao;
+    private final NumberFormat rupiah = NumberFormat.getCurrencyInstance(Locale.forLanguageTag("id-ID"));
 
     // Isi combo periode dalam format "yyyy-MM"; elemen pertama null = "Semua Periode"
     private List<String> daftarPeriode = new ArrayList<>();
-    private boolean sedangMengisiCombo = false;
 
     public laporanController(laporanView v) {
         this.view = v;
         this.dao = new laporanDao();
+        this.prodDao = new produkDao();
         initComboBox();
         tampilLaporan();
         setListener();
     }
 
     private void initComboBox() {
-        sedangMengisiCombo = true;
         view.getCmb_jnslaporan().removeAllItems();
-        view.getCmb_jnslaporan().addItem("Transaksi");
-        view.getCmb_jnslaporan().addItem("Stok Produk");
-
+        for (String j : JENIS_LAPORAN) {
+            view.getCmb_jnslaporan().addItem(j);
+        }
         muatPeriode();
-        sedangMengisiCombo = false;
     }
 
     // Periode = bulan yang punya data + bulan berjalan
@@ -83,17 +109,52 @@ public class laporanController {
         return daftarPeriode.get(idx);
     }
 
+    private int jenisTerpilih() {
+        int idx = view.getCmb_jnslaporan().getSelectedIndex();
+        return idx < 0 ? TRANSAKSI : idx;
+    }
+
+    // Laporan yang tidak menurut periode (daftar produk)
+    private boolean pakaiPeriode(int jenis) {
+        return jenis != PRODUK;
+    }
+
     public void tampilLaporan() {
-        if (sedangMengisiCombo) {
-            return;
+        int jenis = jenisTerpilih();
+        String periode = pakaiPeriode(jenis) ? periodeTerpilih() : null;
+
+        isiTabel(jenis, periode);
+
+        // Judul di layar: "LAPORAN <jenis>" dan "PERIODE <bulan tahun>"
+        view.getLbl_jenisLaporan().setText(JENIS_LAPORAN[jenis].toUpperCase());
+        view.getLbl_periode().setText(pakaiPeriode(jenis) ? labelPeriode(periode).toUpperCase() : "SEMUA DATA");
+    }
+
+    // Mengisi tabel sesuai jenis laporan. Tambah laporan baru = tambah satu case di sini.
+    private void isiTabel(int jenis, String periode) {
+        Object[] kolom;
+        List<Object[]> baris;
+
+        switch (jenis) {
+            case STOK:
+                kolom = new Object[]{"TANGGAL", "PRODUK", "JUMLAH"};
+                baris = dao.getLaporanStok(periode);
+                break;
+            case PRODUK:
+                kolom = new Object[]{"ID PRODUK", "NAMA PRODUK", "KATEGORI", "HARGA", "STOK"};
+                baris = new ArrayList<>();
+                for (produk p : prodDao.getAll()) {
+                    baris.add(new Object[]{
+                        p.getId_produk(), p.getNamaProduk(), p.getNamaKategori(),
+                        p.getHargaProduk(), p.getStok()
+                    });
+                }
+                break;
+            default:
+                kolom = new Object[]{"TANGGAL", "ID TRANSAKSI", "TOTAL"};
+                baris = dao.getLaporanTransaksi(periode);
+                break;
         }
-
-        boolean laporanStok = view.getCmb_jnslaporan().getSelectedIndex() == 1;
-        String periode = periodeTerpilih();
-
-        Object[] kolom = laporanStok
-                ? new Object[]{"TANGGAL", "PRODUK", "JUMLAH"}
-                : new Object[]{"TANGGAL", "ID TRANSAKSI", "TOTAL"};
 
         tableModel = new DefaultTableModel(kolom, 0) {
             @Override
@@ -102,38 +163,92 @@ public class laporanController {
             }
         };
         view.getTbl_laporan().setModel(tableModel);
-
-        List<Object[]> baris = laporanStok
-                ? dao.getLaporanStok(periode)
-                : dao.getLaporanTransaksi(periode);
         for (Object[] b : baris) {
             tableModel.addRow(b);
         }
-
-        // Judul: "LAPORAN <jenis>" dan "PERIODE <bulan tahun>"
-        view.getLbl_jenisLaporan().setText(laporanStok ? "STOK PRODUK" : "TRANSAKSI");
-        view.getLbl_periode().setText(labelPeriode(periode).toUpperCase());
     }
 
+    // Nilai sel untuk dicetak: kolom uang diformat Rupiah
+    private String teks(int jenis, int kolom, Object nilai) {
+        if (nilai == null) {
+            return "";
+        }
+        boolean kolomUang = (jenis == TRANSAKSI && kolom == 2) || (jenis == PRODUK && kolom == 3);
+        if (kolomUang && nilai instanceof Number) {
+            return rupiah.format(new BigDecimal(nilai.toString()));
+        }
+        return nilai.toString();
+    }
+
+    // Ringkasan di akhir laporan (kosong = tidak dicetak)
+    private String ringkasan(int jenis) {
+        int n = tableModel.getRowCount();
+        if (jenis == TRANSAKSI) {
+            BigDecimal total = BigDecimal.ZERO;
+            for (int i = 0; i < n; i++) {
+                Object v = tableModel.getValueAt(i, 2);
+                if (v instanceof Number) {
+                    total = total.add(new BigDecimal(v.toString()));
+                }
+            }
+            return "TOTAL KESELURUHAN : " + rupiah.format(total);
+        }
+        if (jenis == STOK) {
+            long total = 0;
+            for (int i = 0; i < n; i++) {
+                Object v = tableModel.getValueAt(i, 2);
+                if (v instanceof Number) {
+                    total += ((Number) v).longValue();
+                }
+            }
+            return "TOTAL JUMLAH : " + total;
+        }
+        return "JUMLAH PRODUK : " + n;
+    }
+
+    // Membuka laporan (preview Jasper; dari sana bisa dicetak / disimpan PDF)
     public void cetakLaporan() {
         if (tableModel.getRowCount() == 0) {
             JOptionPane.showMessageDialog(view, "Tidak ada data untuk dicetak");
             return;
         }
 
-        try {
-            String judul = "LAPORAN " + view.getLbl_jenisLaporan().getText()
-                         + " KOPERASI DESA (KOPDES) - " + view.getLbl_periode().getText();
-            boolean selesai = view.getTbl_laporan().print(
-                JTable.PrintMode.FIT_WIDTH,
-                new MessageFormat(judul),
-                new MessageFormat("Halaman {0}")
-            );
-            if (selesai) {
-                JOptionPane.showMessageDialog(view, "Laporan berhasil dicetak!");
+        int jenis = jenisTerpilih();
+        int jumlahKolom = Math.min(tableModel.getColumnCount(), MAKS_KOLOM);
+
+        // Parameter: judul, periode, ringkasan, dan nama kolom (H1..H5)
+        Map<String, Object> parameter = new HashMap<>();
+        parameter.put("JUDUL", "LAPORAN " + JENIS_LAPORAN[jenis].toUpperCase());
+        parameter.put("PERIODE_LABEL", pakaiPeriode(jenis) ? labelPeriode(periodeTerpilih()) : "");
+        parameter.put("RINGKASAN", ringkasan(jenis));
+        for (int k = 0; k < MAKS_KOLOM; k++) {
+            parameter.put("H" + (k + 1), k < jumlahKolom ? tableModel.getColumnName(k) : "");
+        }
+
+        // Data: isi tabel yang sedang tampil, field c1..c5
+        Collection<Map<String, ?>> data = new ArrayList<>();
+        for (int i = 0; i < tableModel.getRowCount(); i++) {
+            Map<String, Object> baris = new HashMap<>();
+            for (int k = 0; k < jumlahKolom; k++) {
+                baris.put("c" + (k + 1), teks(jenis, k, tableModel.getValueAt(i, k)));
             }
+            data.add(baris);
+        }
+
+        try (InputStream in = getClass().getResourceAsStream("/report/laporan.jrxml")) {
+            if (in == null) {
+                JOptionPane.showMessageDialog(view, "File laporan tidak ditemukan: /report/laporan.jrxml");
+                return;
+            }
+
+            // .jrxml dikompilasi saat dicetak, jadi tidak perlu file .jasper
+            JasperReport report = JasperCompileManager.compileReport(in);
+            JasperPrint print = JasperFillManager.fillReport(report, parameter, new JRMapCollectionDataSource(data));
+            JasperViewer.viewReport(print, false);
+
         } catch (Exception e) {
-            JOptionPane.showMessageDialog(view, "Gagal mencetak laporan: " + e.getMessage());
+            e.printStackTrace();
+            JOptionPane.showMessageDialog(view, "Gagal membuat laporan: " + e.getMessage());
         }
     }
 
