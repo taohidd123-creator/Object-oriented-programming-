@@ -61,7 +61,7 @@ public class stokDao {
 
             try (ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
-                    stok s = new stok();
+                    
                     return new stok(
                     rs.getInt("id_stok"),
                         rs.getInt("id_produk"),
