@@ -6,6 +6,7 @@ package View;
 
 import com.toedter.calendar.JDateChooser;
 import javax.swing.JButton;
+import javax.swing.JComboBox;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.JTextField;
@@ -56,12 +57,12 @@ public class stokView extends javax.swing.JPanel {
         this.tbl_stok = tbl_stok;
     }
 
-    public JTextField getTxt_idproduk() {
-        return txt_idproduk;
+    public JComboBox<String> getCmb_produk() {
+        return cmb_produk;
     }
 
-    public void setTxt_idproduk(JTextField txt_idproduk) {
-        this.txt_idproduk = txt_idproduk;
+    public void setCmb_produk(JComboBox<String> cmb_produk) {
+        this.cmb_produk = cmb_produk;
     }
 
     public JTextField getTxt_jumlahstok() {
@@ -95,7 +96,7 @@ public class stokView extends javax.swing.JPanel {
         jScrollPane1 = new javax.swing.JScrollPane();
         tbl_stok = new javax.swing.JTable();
         jPanel2 = new javax.swing.JPanel();
-        txt_idproduk = new javax.swing.JTextField();
+        cmb_produk = new javax.swing.JComboBox<>();
         jLabel2 = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
         txt_jumlahstok = new javax.swing.JTextField();
@@ -146,10 +147,8 @@ public class stokView extends javax.swing.JPanel {
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 480, Short.MAX_VALUE))
         );
 
-        txt_idproduk.addActionListener(this::txt_idprodukActionPerformed);
-
         jLabel2.setFont(new java.awt.Font("Segoe UI Emoji", 1, 14)); // NOI18N
-        jLabel2.setText("ID PRODUK          :");
+        jLabel2.setText("NAMA PRODUK  :");
 
         jLabel3.setFont(new java.awt.Font("Segoe UI Emoji", 1, 14)); // NOI18N
         jLabel3.setText("JUMLAH STOK     :");
@@ -192,7 +191,7 @@ public class stokView extends javax.swing.JPanel {
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                             .addComponent(txt_jumlahstok, javax.swing.GroupLayout.DEFAULT_SIZE, 221, Short.MAX_VALUE)
-                            .addComponent(txt_idproduk, javax.swing.GroupLayout.DEFAULT_SIZE, 221, Short.MAX_VALUE)
+                            .addComponent(cmb_produk, 0, 221, Short.MAX_VALUE)
                             .addComponent(txt_tanggalStok, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
                 .addContainerGap())
         );
@@ -202,7 +201,7 @@ public class stokView extends javax.swing.JPanel {
                 .addGap(54, 54, 54)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(jLabel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(txt_idproduk, javax.swing.GroupLayout.PREFERRED_SIZE, 48, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(cmb_produk, javax.swing.GroupLayout.PREFERRED_SIZE, 48, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(jLabel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -248,10 +247,6 @@ public class stokView extends javax.swing.JPanel {
         );
     }// </editor-fold>//GEN-END:initComponents
 
-    private void txt_idprodukActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txt_idprodukActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_txt_idprodukActionPerformed
-
     private void txt_jumlahstokActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txt_jumlahstokActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_txt_jumlahstokActionPerformed
@@ -267,6 +262,7 @@ public class stokView extends javax.swing.JPanel {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btn_simpan_stok;
     private javax.swing.JButton btn_ubah_stok;
+    private javax.swing.JComboBox<String> cmb_produk;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
@@ -276,7 +272,6 @@ public class stokView extends javax.swing.JPanel {
     private javax.swing.JPanel jPanel2;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JTable tbl_stok;
-    private javax.swing.JTextField txt_idproduk;
     private javax.swing.JTextField txt_jumlahstok;
     private com.toedter.calendar.JDateChooser txt_tanggalStok;
     // End of variables declaration//GEN-END:variables

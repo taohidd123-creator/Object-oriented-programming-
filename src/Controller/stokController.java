@@ -6,6 +6,8 @@ package Controller;
 
 import model.stok;
 import dao.stokDao;
+import dao.produkDao;
+import model.produk;
 import View.stokView;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
@@ -24,10 +26,14 @@ public class stokController {
     // tapi id_stok dibutuhkan untuk tombol Ubah)
     private List<stok> data = new ArrayList<>();
 
+    // Daftar produk, urutannya sama dengan isi combo box nama produk
+    private List<produk> daftarProduk = new ArrayList<>();
+
     public stokController(stokView v) {
         this.view = v;
         this.dao = new stokDao();
         initTableModel();
+        loadComboProduk();
         tampilData();
         setTableClick();
         setButtonListener();
@@ -35,7 +41,7 @@ public class stokController {
 
     private void initTableModel() {
         tableModel = new DefaultTableModel(
-            new Object[]{"NO", "ID Produk", "Jumlah", "Tanggal"}, 0
+            new Object[]{"NO", "Nama Produk", "Jumlah", "Tanggal"}, 0
         ) {
             @Override
             public boolean isCellEditable(int row, int column) {
@@ -45,8 +51,31 @@ public class stokController {
         view.getTbl_stok().setModel(tableModel);
     }
 
+    private void loadComboProduk() {
+        view.getCmb_produk().removeAllItems();
+        daftarProduk = new produkDao().getAll();
+        for (produk p : daftarProduk) {
+            view.getCmb_produk().addItem(p.getNamaProduk());
+        }
+    }
+
+    // Mencari index produk di combo berdasarkan ID (-1 bila tidak ada)
+    private int indexProduk(int idProduk) {
+        for (int i = 0; i < daftarProduk.size(); i++) {
+            if (daftarProduk.get(i).getId_produk() == idProduk) return i;
+        }
+        return -1;
+    }
+
+    private String namaProduk(int idProduk) {
+        int i = indexProduk(idProduk);
+        return i < 0 ? String.valueOf(idProduk) : daftarProduk.get(i).getNamaProduk();
+    }
+
     public void clearForm() {
-        view.getTxt_idproduk().setText("");
+        if (view.getCmb_produk().getItemCount() > 0) {
+            view.getCmb_produk().setSelectedIndex(0);
+        }
         view.getTxt_jumlahstok().setText("");
         view.getTxt_tanggalStok().setDate(new Date());
         view.getTbl_stok().clearSelection();
@@ -59,7 +88,7 @@ public class stokController {
         for (stok s : data) {
             Object[] row = {
                 no++,
-                s.getId_produk(),
+                namaProduk(s.getId_produk()),
                 s.getJumlahStok(),
                 s.getTanggal() == null ? "" : sdf.format(s.getTanggal())
             };
@@ -72,7 +101,7 @@ public class stokController {
             int row = view.getTbl_stok().getSelectedRow();
             if (row != -1 && row < data.size()) {
                 stok s = data.get(row);
-                view.getTxt_idproduk().setText(String.valueOf(s.getId_produk()));
+                view.getCmb_produk().setSelectedIndex(indexProduk(s.getId_produk()));
                 view.getTxt_jumlahstok().setText(String.valueOf(s.getJumlahStok()));
                 view.getTxt_tanggalStok().setDate(s.getTanggal());
             }
@@ -81,21 +110,21 @@ public class stokController {
 
     // Membaca & memvalidasi form. Mengembalikan null bila ada yang salah.
     private stok bacaForm() {
-        String idProduk = view.getTxt_idproduk().getText().trim();
+        int idx = view.getCmb_produk().getSelectedIndex();
         String jumlah = view.getTxt_jumlahstok().getText().trim();
         Date tanggal = view.getTxt_tanggalStok().getDate();
 
-        if (idProduk.isEmpty() || jumlah.isEmpty() || tanggal == null) {
-            JOptionPane.showMessageDialog(view, "ID produk, jumlah stok, dan tanggal harus diisi");
+        if (idx < 0 || idx >= daftarProduk.size() || jumlah.isEmpty() || tanggal == null) {
+            JOptionPane.showMessageDialog(view, "Produk, jumlah stok, dan tanggal harus diisi");
             return null;
         }
 
         stok s = new stok();
         try {
-            s.setId_produk(Integer.parseInt(idProduk));
+            s.setId_produk(daftarProduk.get(idx).getId_produk());
             s.setJumlahStok(Integer.parseInt(jumlah));
         } catch (NumberFormatException ex) {
-            JOptionPane.showMessageDialog(view, "ID produk dan jumlah stok harus berupa angka");
+            JOptionPane.showMessageDialog(view, "Jumlah stok harus berupa angka");
             return null;
         }
         s.setTanggal(tanggal);
@@ -111,7 +140,7 @@ public class stokController {
             tampilData();
             clearForm();
         } else {
-            JOptionPane.showMessageDialog(view, "Gagal menyimpan stok (ID produk tidak ditemukan?)");
+            JOptionPane.showMessageDialog(view, "Gagal menyimpan stok");
         }
     }
 
@@ -131,7 +160,7 @@ public class stokController {
             tampilData();
             clearForm();
         } else {
-            JOptionPane.showMessageDialog(view, "Gagal mengupdate stok (ID produk tidak ditemukan?)");
+            JOptionPane.showMessageDialog(view, "Gagal mengupdate stok");
         }
     }
 

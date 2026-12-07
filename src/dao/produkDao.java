@@ -5,7 +5,6 @@
 package dao;
 
 import config.koneksi;
-import config.tanggalUtil;
 import model.produk;
 
 import java.sql.Connection;
@@ -13,7 +12,6 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
-import java.util.Date;
 import java.util.List;
 
 public class produkDao {
@@ -106,8 +104,8 @@ public class produkDao {
     }
 
     // Menambahkan produk. id_produk = 0 -> otomatis.
-    // stokAwal > 0 -> otomatis dicatat sebagai stok masuk hari ini.
-    public boolean insert(produk p, int stokAwal) {
+    // Stok diisi lewat menu Kelola Stok.
+    public boolean insert(produk p) {
         boolean pakaiId = p.getId_produk() > 0;
         String sql = pakaiId
                 ? "INSERT INTO produk (id_produk, nama_produk, id_kategori, harga) VALUES (?, ?, ?, ?)"
@@ -116,8 +114,6 @@ public class produkDao {
         try (Connection conn = koneksi.getConnection()) {
             conn.setAutoCommit(false);
             try {
-                int idBaru = p.getId_produk();
-
                 try (PreparedStatement ps = conn.prepareStatement(sql)) {
                     int i = 1;
                     if (pakaiId) {
@@ -127,18 +123,6 @@ public class produkDao {
                     ps.setInt(i++, p.getId_kategori());
                     ps.setBigDecimal(i, p.getHargaProduk());
                     ps.executeUpdate();
-                }
-
-                if (!pakaiId) {
-                    try (PreparedStatement ps = conn.prepareStatement("SELECT last_insert_rowid()");
-                         ResultSet rs = ps.executeQuery()) {
-                        rs.next();
-                        idBaru = rs.getInt(1);
-                    }
-                }
-
-                if (stokAwal > 0) {
-                    catatStok(conn, idBaru, stokAwal);
                 }
 
                 conn.commit();
@@ -155,53 +139,24 @@ public class produkDao {
         }
     }
 
-    // Mengubah produk. Jika stokBaru berbeda dari stok sekarang,
-    // selisihnya dicatat sebagai penyesuaian stok (bisa negatif).
-    public boolean update(produk p, int stokBaru) {
+    // Mengubah data produk (stok diatur lewat menu Kelola Stok)
+    public boolean update(produk p) {
         String sql = "UPDATE produk SET "
                    + "id_kategori = ?, nama_produk = ?, harga = ? "
                    + "WHERE id_produk = ?";
 
-        int stokSekarang = getStokTersedia(p.getId_produk());
+        try (Connection conn = koneksi.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
 
-        try (Connection conn = koneksi.getConnection()) {
-            conn.setAutoCommit(false);
-            try {
-                int diubah;
-                try (PreparedStatement ps = conn.prepareStatement(sql)) {
-                    ps.setInt(1, p.getId_kategori());
-                    ps.setString(2, p.getNamaProduk());
-                    ps.setBigDecimal(3, p.getHargaProduk());
-                    ps.setInt(4, p.getId_produk());
-                    diubah = ps.executeUpdate();
-                }
-
-                int selisih = stokBaru - stokSekarang;
-                if (diubah > 0 && selisih != 0) {
-                    catatStok(conn, p.getId_produk(), selisih);
-                }
-
-                conn.commit();
-                return diubah > 0;
-
-            } catch (SQLException e) {
-                conn.rollback();
-                throw e;
-            }
+            ps.setInt(1, p.getId_kategori());
+            ps.setString(2, p.getNamaProduk());
+            ps.setBigDecimal(3, p.getHargaProduk());
+            ps.setInt(4, p.getId_produk());
+            return ps.executeUpdate() > 0;
 
         } catch (SQLException e) {
             System.out.println("Gagal mengubah produk: " + e.getMessage());
             return false;
-        }
-    }
-
-    private void catatStok(Connection conn, int idProduk, int jumlah) throws SQLException {
-        try (PreparedStatement ps = conn.prepareStatement(
-                "INSERT INTO stok (id_produk, jumlah_stok, tanggal) VALUES (?, ?, ?)")) {
-            ps.setInt(1, idProduk);
-            ps.setInt(2, jumlah);
-            ps.setString(3, tanggalUtil.toSql(new Date()));
-            ps.executeUpdate();
         }
     }
 

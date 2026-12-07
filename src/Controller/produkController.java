@@ -65,7 +65,6 @@ public class produkController {
             view.getCmb_kategori().setSelectedIndex(0);
         }
         view.getTxt_harga().setText("");
-        view.getTxt_stok().setText("");
         view.getTbl_produk().clearSelection();
     }
 
@@ -101,7 +100,6 @@ public class produkController {
                     view.getCmb_kategori().setSelectedItem(kat.toString());
                 }
                 view.getTxt_harga().setText(tableModel.getValueAt(row, 4).toString());
-                view.getTxt_stok().setText(tableModel.getValueAt(row, 5).toString());
             }
         });
     }
@@ -147,27 +145,11 @@ public class produkController {
         return p;
     }
 
-    // Stok: kosong dianggap 0. Mengembalikan -1 bila tidak valid.
-    private int bacaStok() {
-        String teks = view.getTxt_stok().getText().trim();
-        if (teks.isEmpty()) {
-            return 0;
-        }
-        try {
-            return Integer.parseInt(teks);
-        } catch (NumberFormatException ex) {
-            JOptionPane.showMessageDialog(view, "Stok harus berupa angka bulat");
-            return -1;
-        }
-    }
-
     public void simpanData() {
         produk p = bacaForm();
         if (p == null) return;
-        int stok = bacaStok();
-        if (stok < 0) return;
 
-        if (dao.insert(p, stok)) {
+        if (dao.insert(p)) {
             JOptionPane.showMessageDialog(view, "Data produk tersimpan!");
             tampilData();
             clearForm();
@@ -187,10 +169,8 @@ public class produkController {
         if (p == null) return;
         // ID produk diambil dari baris terpilih supaya tidak bisa berubah
         p.setId_produk(Integer.parseInt(tableModel.getValueAt(baris, 1).toString()));
-        int stok = bacaStok();
-        if (stok < 0) return;
 
-        if (dao.update(p, stok)) {
+        if (dao.update(p)) {
             JOptionPane.showMessageDialog(view, "Data produk terupdate!");
             tampilData();
             clearForm();

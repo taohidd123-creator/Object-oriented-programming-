@@ -171,7 +171,7 @@
                           <EmptySpace max="-2" attributes="0"/>
                           <Group type="103" groupAlignment="0" max="-2" attributes="0">
                               <Component id="txt_jumlahstok" alignment="0" pref="221" max="32767" attributes="0"/>
-                              <Component id="txt_idproduk" alignment="0" pref="221" max="32767" attributes="0"/>
+                              <Component id="cmb_produk" alignment="0" pref="221" max="32767" attributes="0"/>
                               <Component id="txt_tanggalStok" alignment="0" max="32767" attributes="0"/>
                           </Group>
                       </Group>
@@ -186,7 +186,7 @@
                   <EmptySpace min="-2" pref="54" max="-2" attributes="0"/>
                   <Group type="103" groupAlignment="0" max="-2" attributes="0">
                       <Component id="jLabel2" max="32767" attributes="0"/>
-                      <Component id="txt_idproduk" min="-2" pref="48" max="-2" attributes="0"/>
+                      <Component id="cmb_produk" min="-2" pref="48" max="-2" attributes="0"/>
                   </Group>
                   <EmptySpace max="-2" attributes="0"/>
                   <Group type="103" groupAlignment="0" max="-2" attributes="0">
@@ -209,17 +209,22 @@
         </DimensionLayout>
       </Layout>
       <SubComponents>
-        <Component class="javax.swing.JTextField" name="txt_idproduk">
-          <Events>
-            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="txt_idprodukActionPerformed"/>
-          </Events>
+        <Component class="javax.swing.JComboBox" name="cmb_produk">
+          <Properties>
+            <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
+              <StringArray count="0"/>
+            </Property>
+          </Properties>
+          <AuxValues>
+            <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;String&gt;"/>
+          </AuxValues>
         </Component>
         <Component class="javax.swing.JLabel" name="jLabel2">
           <Properties>
             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
               <Font name="Segoe UI Emoji" size="14" style="1"/>
             </Property>
-            <Property name="text" type="java.lang.String" value="ID PRODUK          :"/>
+            <Property name="text" type="java.lang.String" value="NAMA PRODUK  :"/>
           </Properties>
         </Component>
         <Component class="javax.swing.JLabel" name="jLabel3">

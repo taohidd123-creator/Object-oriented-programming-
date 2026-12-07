@@ -18,7 +18,7 @@ import java.nio.file.Paths;
 
 public class koneksi {
     private static final Path DB_PATH =
-            Paths.get("C:/Users/HYPE AMD/OneDrive/Dokumen/OOP/Apk_Management_KOPDES/database/Management_Kopdes.db")
+            Paths.get("database", "Management_Kopdes.db")
                  .toAbsolutePath();
 
     private static final String URL =

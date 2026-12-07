@@ -104,13 +104,6 @@ public class produkView extends javax.swing.JPanel {
         this.txt_namaproduk = txt_namaproduk;
     }
 
-    public JTextField getTxt_stok() {
-        return txt_stok;
-    }
-
-    public void setTxt_stok(JTextField txt_stok) {
-        this.txt_stok = txt_stok;
-    }
     
     
     /**
@@ -137,8 +130,6 @@ public class produkView extends javax.swing.JPanel {
         jLabel4 = new javax.swing.JLabel();
         jLabel5 = new javax.swing.JLabel();
         txt_harga = new javax.swing.JTextField();
-        jLabel6 = new javax.swing.JLabel();
-        txt_stok = new javax.swing.JTextField();
         cmb_kategori = new javax.swing.JComboBox<>();
         btn_hapus_produk = new javax.swing.JButton();
         btn_simpan_produk = new javax.swing.JButton();
@@ -221,11 +212,6 @@ public class produkView extends javax.swing.JPanel {
 
         txt_harga.addActionListener(this::txt_hargaActionPerformed);
 
-        jLabel6.setFont(new java.awt.Font("Segoe UI Emoji", 1, 14)); // NOI18N
-        jLabel6.setText("STOK                  :");
-
-        txt_stok.addActionListener(this::txt_stokActionPerformed);
-
         cmb_kategori.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
         cmb_kategori.addActionListener(this::cmb_kategoriActionPerformed);
 
@@ -257,10 +243,6 @@ public class produkView extends javax.swing.JPanel {
             .addGroup(jPanel2Layout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
-                        .addComponent(jLabel6, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(txt_stok, javax.swing.GroupLayout.PREFERRED_SIZE, 221, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
                         .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(jPanel2Layout.createSequentialGroup()
@@ -308,10 +290,6 @@ public class produkView extends javax.swing.JPanel {
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(jLabel5, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(txt_harga, javax.swing.GroupLayout.DEFAULT_SIZE, 46, Short.MAX_VALUE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(txt_stok, javax.swing.GroupLayout.DEFAULT_SIZE, 50, Short.MAX_VALUE)
-                    .addComponent(jLabel6, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addGap(37, 37, 37)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btn_hapus_produk, javax.swing.GroupLayout.PREFERRED_SIZE, 59, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -362,10 +340,6 @@ public class produkView extends javax.swing.JPanel {
         // TODO add your handling code here:
     }//GEN-LAST:event_txt_hargaActionPerformed
 
-    private void txt_stokActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txt_stokActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_txt_stokActionPerformed
-
     private void cmb_kategoriActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmb_kategoriActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_cmb_kategoriActionPerformed
@@ -397,7 +371,6 @@ public class produkView extends javax.swing.JPanel {
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
-    private javax.swing.JLabel jLabel6;
     private javax.swing.JLabel jLabel7;
     private javax.swing.JLabel jLabel8;
     private javax.swing.JPanel jPanel1;
@@ -408,6 +381,5 @@ public class produkView extends javax.swing.JPanel {
     private javax.swing.JTextField txt_harga;
     private javax.swing.JTextField txt_idproduk;
     private javax.swing.JTextField txt_namaproduk;
-    private javax.swing.JTextField txt_stok;
     // End of variables declaration//GEN-END:variables
 }
