@@ -83,7 +83,7 @@ public class petugasDao {
     public boolean insert(petugas p) {
 
         String sql = "INSERT INTO petugas "
-                   + "(id_petugas, nama_petugas, username, password, role) "
+                   + "(id_petugas, nama_petugas, username, password) "
                    + "VALUES (?, ?, ?, ?, ?)";
 
         try (Connection conn = koneksi.getConnection();

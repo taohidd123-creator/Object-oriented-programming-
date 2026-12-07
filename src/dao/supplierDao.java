@@ -31,7 +31,7 @@ public class supplierDao {
                     rs.getString("id_supplier"),
                     rs.getString("nama_supplier"),
                     rs.getString("alamat"),
-                    rs.getString("no_telepon")
+                    rs.getString("no_telp")
                 );
 
                 list.add(s);
@@ -60,7 +60,7 @@ public class supplierDao {
                         rs.getString("id_supplier"),
                         rs.getString("nama_supplier"),
                         rs.getString("alamat"),
-                        rs.getString("no_telepon")
+                        rs.getString("no_telp")
                     );
                 }
             }
@@ -76,7 +76,7 @@ public class supplierDao {
     // Menambahkan supplier
     public boolean insert(supplier s) {
         String sql = "INSERT INTO supplier "
-                   + "(id_supplier, nama_supplier, alamat, no_telepon) "
+                   + "(id_supplier, nama_supplier, alamat, no_telp) "
                    + "VALUES (?, ?, ?, ?)";
 
         try (Connection conn = koneksi.getConnection();
@@ -97,7 +97,7 @@ public class supplierDao {
     }
     public boolean update(supplier s) {
         String sql = "UPDATE supplier SET "
-                   + "nama_supplier = ?, alamat = ?, no_telepon = ? "
+                   + "nama_supplier = ?, alamat = ?, no_telp = ? "
                    + "WHERE id_supplier = ?";
 
         try (Connection conn = koneksi.getConnection();
