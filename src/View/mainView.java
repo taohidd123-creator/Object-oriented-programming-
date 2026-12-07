@@ -6,10 +6,6 @@ package View;
 
 import Controller.mainController;
 
-/**
- *
- * @author HYPE AMD
- */
 public class mainView extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(mainView.class.getName());

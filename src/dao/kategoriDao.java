@@ -67,24 +67,29 @@ public class kategoriDao {
         return null;
     }
 
-    // Menambahkan kategori
+   
     public boolean insert(kategori k) {
-        String sql = "INSERT INTO kategori (nama_kategori) VALUES (?)";
+    String sql = "INSERT INTO kategori (nama_kategori) VALUES (?)";
 
-        try (Connection conn = koneksi.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
+    try (Connection conn = koneksi.getConnection();
+         PreparedStatement ps = conn.prepareStatement(sql)) {
 
-            ps.setString(1, k.getNamaKategori());
+        ps.setString(1, k.getNamaKategori());
 
-            return ps.executeUpdate() > 0;
+        int result = ps.executeUpdate();
 
-        } catch (SQLException e) {
-            System.out.println("Gagal menambahkan kategori: "
-                    + e.getMessage());
-            return false;
+        if (result > 0) {
+            System.out.println("Kategori berhasil ditambahkan");
+            return true;
         }
+
+    } catch (SQLException e) {
+        System.out.println("Gagal menambahkan kategori: "
+                + e.getMessage());
     }
 
+    return false;
+}
     // Mengubah kategori
     public boolean update(kategori k) {
         String sql = "UPDATE kategori SET nama_kategori = ? "

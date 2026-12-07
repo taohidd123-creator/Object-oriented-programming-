@@ -15,6 +15,7 @@ public class kategoriView extends javax.swing.JPanel {
      */
     public kategoriView() {
         initComponents();
+        new Controller.kategoriController();
     }
 
     /**

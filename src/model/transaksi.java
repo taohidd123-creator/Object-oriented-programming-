@@ -13,20 +13,18 @@ import java.util.Date;
 public class transaksi {
     private int id_transaksi;
     private String id_anggota;
-    private String id_petugas;
+ 
     private Date tanggal;
     private BigDecimal total;
 
-    public transaksi(int id_transaksi, String id_anggota, String id_petugas, Date tanggal, BigDecimal total) {
+    public transaksi(int id_transaksi, String id_anggota, Date tanggal, BigDecimal total) {
         this.id_transaksi = id_transaksi;
         this.id_anggota = id_anggota;
-        this.id_petugas = id_petugas;
+   
         this.tanggal = tanggal;
         this.total = total;
     }
 
-    
-    
     public int getId_transaksi() {
         return id_transaksi;
     }
@@ -41,14 +39,6 @@ public class transaksi {
 
     public void setId_anggota(String id_anggota) {
         this.id_anggota = id_anggota;
-    }
-
-    public String getId_petugas() {
-        return id_petugas;
-    }
-
-    public void setId_petugas(String id_petugas) {
-        this.id_petugas = id_petugas;
     }
 
     public Date getTanggal() {
@@ -66,6 +56,10 @@ public class transaksi {
     public void setTotal(BigDecimal total) {
         this.total = total;
     }
-    
-    
 }
+
+    
+
+    
+    
+   

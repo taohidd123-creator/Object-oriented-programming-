@@ -4,6 +4,11 @@
  */
 package View;
 
+import javax.swing.JButton;
+import javax.swing.JScrollPane;
+import javax.swing.JTable;
+import javax.swing.JTextField;
+
 /**
  *
  * @author HYPE AMD
@@ -15,7 +20,81 @@ public class anggotaView extends javax.swing.JPanel {
      */
     public anggotaView() {
         initComponents();
+        new Controller.anggotaController(this);
     }
+
+    public JButton getBtn_hapus_ang() {
+        return btn_hapus_ang;
+    }
+
+    public void setBtn_hapus_ang(JButton btn_hapus_ang) {
+        this.btn_hapus_ang = btn_hapus_ang;
+    }
+
+    public JButton getBtn_simpan_ang() {
+        return btn_simpan_ang;
+    }
+
+    public void setBtn_simpan_ang(JButton btn_simpan_ang) {
+        this.btn_simpan_ang = btn_simpan_ang;
+    }
+
+    public JButton getBtn_ubah_ang() {
+        return btn_ubah_ang;
+    }
+
+    public void setBtn_ubah_ang(JButton btn_ubah_ang) {
+        this.btn_ubah_ang = btn_ubah_ang;
+    }
+
+    public JScrollPane getjScrollPane1() {
+        return jScrollPane1;
+    }
+
+    public void setjScrollPane1(JScrollPane jScrollPane1) {
+        this.jScrollPane1 = jScrollPane1;
+    }
+
+    public JTable getTbl_anggota() {
+        return tbl_anggota;
+    }
+
+    public void setTbl_anggota(JTable tbl_anggota) {
+        this.tbl_anggota = tbl_anggota;
+    }
+
+    public JTextField getTxt_alamat() {
+        return txt_alamat;
+    }
+
+    public void setTxt_alamat(JTextField txt_alamat) {
+        this.txt_alamat = txt_alamat;
+    }
+
+    public JTextField getTxt_nama() {
+        return txt_nama;
+    }
+
+    public void setTxt_nama(JTextField txt_nama) {
+        this.txt_nama = txt_nama;
+    }
+
+    public JTextField getTxt_nomortelp_ang() {
+        return txt_nomortelp_ang;
+    }
+
+    public void setTxt_nomortelp_ang(JTextField txt_nomortelp_ang) {
+        this.txt_nomortelp_ang = txt_nomortelp_ang;
+    }
+
+    public JTextField getTxtid_anggota() {
+        return txtid_anggota;
+    }
+
+    public void setTxtid_anggota(JTextField txtid_anggota) {
+        this.txtid_anggota = txtid_anggota;
+    }
+    
 
     /**
      * This method is called from within the constructor to initialize the form.
