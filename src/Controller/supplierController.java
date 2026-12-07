@@ -29,25 +29,25 @@ public class supplierController {
         tableModel = new DefaultTableModel(
             new Object[]{"NO", "ID Supplier", "Nama Supplier", "Alamat", "No. Telp"}, 0
         );
-        view.getTabel_Supplier().setModel(tableModel);
+        view.getTbl_supplier().setModel(tableModel);
     }
 
     public void clearForm() {
-        view.getTxt_idSupplier().setText("");
-        view.getTxt_namaSupplier().setText("");
-        view.getTxt_alamat().setText("");
-        view.getTxt_noTelp().setText("");
-        view.getTabel_Supplier().clearSelection();
+        view.getTxt_idsupplier().setText("");
+        view.getTxt_namasupplier().setText("");
+        view.getTxt_alamatsupplier().setText("");
+        view.getTxt_notelpsupplier().setText("");
+        view.getTbl_supplier().clearSelection();
     }
 
     public void tampilData() {
-        List<supplier> list = dao.getAllSupplier();
+        List<supplier> list = dao.getAll();
         tableModel.setRowCount(0);
         int no = 1;
         for (supplier s : list) {
             Object[] row = {
                 no++,
-                s.getIdSupplier(),
+                s.getId_supplier(),
                 s.getNamaSupplier(),
                 s.getAlamat(),
                 s.getNoTelp()
@@ -57,23 +57,23 @@ public class supplierController {
     }
 
     public void setTableClick() {
-        view.getTabel_Supplier().getSelectionModel().addListSelectionListener(e -> {
-            int row = view.getTabel_Supplier().getSelectedRow();
+        view.getTbl_supplier().getSelectionModel().addListSelectionListener(e -> {
+            int row = view.getTbl_supplier().getSelectedRow();
             if (row != -1) {
-                view.getTxt_idSupplier().setText(tableModel.getValueAt(row, 1).toString());
-                view.getTxt_namaSupplier().setText(tableModel.getValueAt(row, 2).toString());
-                view.getTxt_alamat().setText(tableModel.getValueAt(row, 3).toString());
-                view.getTxt_noTelp().setText(tableModel.getValueAt(row, 4).toString());
+                view.getTxt_idsupplier().setText(tableModel.getValueAt(row, 1).toString());
+                view.getTxt_namasupplier().setText(tableModel.getValueAt(row, 2).toString());
+                view.getTxt_alamatsupplier().setText(tableModel.getValueAt(row, 3).toString());
+                view.getTxt_notelpsupplier().setText(tableModel.getValueAt(row, 4).toString());
             }
         });
     }
 
     public void simpanData() {
         supplier s = new supplier();
-        s.setIdSupplier(view.getTxt_idSupplier().getText());
-        s.setNamaSupplier(view.getTxt_namaSupplier().getText());
-        s.setAlamat(view.getTxt_alamat().getText());
-        s.setNoTelp(view.getTxt_noTelp().getText());
+        s.setId_supplier(view.getTxt_idsupplier().getText());
+        s.setNamaSupplier(view.getTxt_namasupplier().getText());
+        s.setAlamat(view.getTxt_alamatsupplier().getText());
+        s.setNoTelp(view.getTxt_notelpsupplier().getText());
 
         if (dao.insert(s)) {
             JOptionPane.showMessageDialog(view, "Data supplier tersimpan!");
@@ -85,13 +85,13 @@ public class supplierController {
     }
 
     public void updateData() {
-        int baris = view.getTabel_Supplier().getSelectedRow();
+        int baris = view.getTbl_supplier().getSelectedRow();
         if (baris != -1) {
             supplier s = new supplier();
-            s.setIdSupplier(view.getTxt_idSupplier().getText());
-            s.setNamaSupplier(view.getTxt_namaSupplier().getText());
-            s.setAlamat(view.getTxt_alamat().getText());
-            s.setNoTelp(view.getTxt_noTelp().getText());
+            s.setId_supplier(view.getTxt_idsupplier().getText());
+            s.setNamaSupplier(view.getTxt_namasupplier().getText());
+            s.setAlamat(view.getTxt_alamatsupplier().getText());
+            s.setNoTelp(view.getTxt_notelpsupplier().getText());
 
             if (dao.update(s)) {
                 JOptionPane.showMessageDialog(view, "Data supplier terupdate!");
@@ -106,7 +106,7 @@ public class supplierController {
     }
 
     public void hapusData() {
-        int baris = view.getTabel_Supplier().getSelectedRow();
+        int baris = view.getTbl_supplier().getSelectedRow();
         if (baris != -1) {
             String id = tableModel.getValueAt(baris, 1).toString();
             if (dao.delete(id)) {
@@ -122,8 +122,8 @@ public class supplierController {
     }
 
     public void setButtonListener() {
-        view.getBtn_simpan().addActionListener(e -> simpanData());
-        view.getBtn_ubah().addActionListener(e -> updateData());
-        view.getBtn_hapus().addActionListener(e -> hapusData());
+        view.getBtn_simpan_supp().addActionListener(e -> simpanData());
+        view.getBtn_ubah_supp().addActionListener(e -> updateData());
+        view.getBtn_hapus_supp().addActionListener(e -> hapusData());
     }
 }

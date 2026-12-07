@@ -5,6 +5,9 @@
 package Controller;
 
 import View.*;
+import dao.anggotaDao;
+import dao.produkDao;
+import dao.transaksiDao;
 import java.awt.BorderLayout;
 import java.awt.Component;
 import javax.swing.JOptionPane;
@@ -28,6 +31,14 @@ public class mainController {
 
         // Ubah panelUtama menjadi BorderLayout dan tampilkan dashboardPanel
         gantiHalaman(this.dashboardPanel);
+        refreshDashboard();
+    }
+
+    // Isi angka pada kartu dashboard (produk, orang/anggota, transaksi) dari database
+    private void refreshDashboard() {
+        view.getLbl_jumlahProduk().setText(String.valueOf(new produkDao().count()));
+        view.getLbl_jumlahOrang().setText(String.valueOf(new anggotaDao().count()));
+        view.getLbl_jumlahTransaksi().setText(String.valueOf(new transaksiDao().count()));
     }
 
     private void gantiHalaman(JPanel halamanBaru) {
@@ -39,6 +50,7 @@ public class mainController {
     }
 
     public void tampilDashboard() {
+        refreshDashboard();
         gantiHalaman(dashboardPanel);
     }
 

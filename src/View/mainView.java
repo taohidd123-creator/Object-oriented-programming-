@@ -472,4 +472,17 @@ public class mainView extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel5;
     private javax.swing.JPanel jPanel6;
     // End of variables declaration//GEN-END:variables
+
+    // Angka pada kartu dashboard
+    public javax.swing.JLabel getLbl_jumlahProduk() {
+        return jLabel8;
+    }
+
+    public javax.swing.JLabel getLbl_jumlahOrang() {
+        return jLabel9;
+    }
+
+    public javax.swing.JLabel getLbl_jumlahTransaksi() {
+        return jLabel10;
+    }
 }

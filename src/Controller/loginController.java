@@ -26,6 +26,7 @@ public class loginController {
         if (p != null){
             JOptionPane.showMessageDialog(null, "login Berhasil dan Selamat datang " + p.getNamaPetugas());
             new mainView().setVisible(true);
+            view.dispose();
         } else {
             JOptionPane.showMessageDialog(null, "Username dan Passowrd salah");
         }

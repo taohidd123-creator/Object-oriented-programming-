@@ -29,27 +29,27 @@ public class anggotaController {
         tableModel = new DefaultTableModel(
             new Object[]{"NO", "ID Anggota", "Nama", "Alamat", "No. Telp"}, 0
         );
-        view.getTabel_Anggota().setModel(tableModel);
+        view.getTbl_anggota().setModel(tableModel);
     }
 
     public void clearForm() {
-        view.getTxt_idAnggota().setText("");
+        view.getTxtid_anggota().setText("");
         view.getTxt_nama().setText("");
         view.getTxt_alamat().setText("");
-        view.getTxt_noTelp().setText("");
-        view.getTabel_Anggota().clearSelection();
+        view.getTxt_nomortelp_ang().setText("");
+        view.getTbl_anggota().clearSelection();
     }
 
     public void tampilData() {
-        List<anggota> list = dao.getAllAnggota();
+        List<anggota> list = dao.getAll();
         tableModel.setRowCount(0);
         int no = 1;
         for (anggota a : list) {
             Object[] row = {
                 no++,
-                a.getIdAnggota(),
-                a.getNama(),
-                a.getAlamat(),
+                a.getId_anggota(),
+                a.getNamaAnggota(),
+                a.getAlamatAnggota(),
                 a.getNoTelp()
             };
             tableModel.addRow(row);
@@ -57,23 +57,23 @@ public class anggotaController {
     }
 
     public void setTableClick() {
-        view.getTabel_Anggota().getSelectionModel().addListSelectionListener(e -> {
-            int row = view.getTabel_Anggota().getSelectedRow();
+        view.getTbl_anggota().getSelectionModel().addListSelectionListener(e -> {
+            int row = view.getTbl_anggota().getSelectedRow();
             if (row != -1) {
-                view.getTxt_idAnggota().setText(tableModel.getValueAt(row, 1).toString());
+                view.getTxtid_anggota().setText(tableModel.getValueAt(row, 1).toString());
                 view.getTxt_nama().setText(tableModel.getValueAt(row, 2).toString());
                 view.getTxt_alamat().setText(tableModel.getValueAt(row, 3).toString());
-                view.getTxt_noTelp().setText(tableModel.getValueAt(row, 4).toString());
+                view.getTxt_nomortelp_ang().setText(tableModel.getValueAt(row, 4).toString());
             }
         });
     }
 
     public void simpanData() {
         anggota a = new anggota();
-        a.setIdAnggota(view.getTxt_idAnggota().getText());
-        a.setNama(view.getTxt_nama().getText());
-        a.setAlamat(view.getTxt_alamat().getText());
-        a.setNoTelp(view.getTxt_noTelp().getText());
+        a.setId_anggota(view.getTxtid_anggota().getText());
+        a.setNamaAnggota(view.getTxt_nama().getText());
+        a.setAlamatAnggota(view.getTxt_alamat().getText());
+        a.setNoTelp(view.getTxt_nomortelp_ang().getText());
 
         if (dao.insert(a)) {
             JOptionPane.showMessageDialog(view, "Data anggota tersimpan!");
@@ -85,13 +85,13 @@ public class anggotaController {
     }
 
     public void updateData() {
-        int baris = view.getTabel_Anggota().getSelectedRow();
+        int baris = view.getTbl_anggota().getSelectedRow();
         if (baris != -1) {
             anggota a = new anggota();
-            a.setIdAnggota(view.getTxt_idAnggota().getText());
-            a.setNama(view.getTxt_nama().getText());
-            a.setAlamat(view.getTxt_alamat().getText());
-            a.setNoTelp(view.getTxt_noTelp().getText());
+            a.setId_anggota(view.getTxtid_anggota().getText());
+            a.setNamaAnggota(view.getTxt_nama().getText());
+            a.setAlamatAnggota(view.getTxt_alamat().getText());
+            a.setNoTelp(view.getTxt_nomortelp_ang().getText());
 
             if (dao.update(a)) {
                 JOptionPane.showMessageDialog(view, "Data anggota terupdate!");
@@ -106,7 +106,7 @@ public class anggotaController {
     }
 
     public void hapusData() {
-        int baris = view.getTabel_Anggota().getSelectedRow();
+        int baris = view.getTbl_anggota().getSelectedRow();
         if (baris != -1) {
             String id = tableModel.getValueAt(baris, 1).toString();
             if (dao.delete(id)) {
@@ -122,8 +122,8 @@ public class anggotaController {
     }
 
     public void setButtonListener() {
-        view.getBtn_simpan().addActionListener(e -> simpanData());
-        view.getBtn_ubah().addActionListener(e -> updateData());
-        view.getBtn_hapus().addActionListener(e -> hapusData());
+        view.getBtn_simpan_ang().addActionListener(e -> simpanData());
+        view.getBtn_ubah_ang().addActionListener(e -> updateData());
+        view.getBtn_hapus_ang().addActionListener(e -> hapusData());
     }
 }

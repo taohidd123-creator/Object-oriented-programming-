@@ -11,6 +11,9 @@ package model;
 public class kategori {
     private int id_kategori;
     private String namaKategori;
+
+    public kategori() {
+    }
     
     public kategori(int id_kategori, String namaKategori){
     this.id_kategori = id_kategori;

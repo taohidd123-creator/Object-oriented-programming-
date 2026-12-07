@@ -17,6 +17,9 @@ public class transaksi {
     private Date tanggal;
     private BigDecimal total;
 
+    public transaksi() {
+    }
+
     public transaksi(int id_transaksi, String id_anggota, Date tanggal, BigDecimal total) {
         this.id_transaksi = id_transaksi;
         this.id_anggota = id_anggota;

@@ -107,7 +107,7 @@ public class petugasDao {
 
         String sql = "UPDATE petugas SET "
                    + "nama_petugas = ?, username = ?, "
-                   + "password = ?"
+                   + "password = ? "
                    + "WHERE id_petugas = ?";
 
         try (Connection conn = koneksi.getConnection();

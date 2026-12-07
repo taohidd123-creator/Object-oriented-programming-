@@ -69,27 +69,28 @@ public class kategoriDao {
 
    
     public boolean insert(kategori k) {
-    String sql = "INSERT INTO kategori (nama_kategori) VALUES (?)";
+        boolean pakaiId = k.getId_kategori() > 0;
+        String sql = pakaiId
+                ? "INSERT INTO kategori (id_kategori, nama_kategori) VALUES (?, ?)"
+                : "INSERT INTO kategori (nama_kategori) VALUES (?)";
 
-    try (Connection conn = koneksi.getConnection();
-         PreparedStatement ps = conn.prepareStatement(sql)) {
+        try (Connection conn = koneksi.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
 
-        ps.setString(1, k.getNamaKategori());
+            if (pakaiId) {
+                ps.setInt(1, k.getId_kategori());
+                ps.setString(2, k.getNamaKategori());
+            } else {
+                ps.setString(1, k.getNamaKategori());
+            }
+            return ps.executeUpdate() > 0;
 
-        int result = ps.executeUpdate();
-
-        if (result > 0) {
-            System.out.println("Kategori berhasil ditambahkan");
-            return true;
+        } catch (SQLException e) {
+            System.out.println("Gagal menambahkan kategori: " + e.getMessage());
+            return false;
         }
-
-    } catch (SQLException e) {
-        System.out.println("Gagal menambahkan kategori: "
-                + e.getMessage());
     }
 
-    return false;
-}
     // Mengubah kategori
     public boolean update(kategori k) {
         String sql = "UPDATE kategori SET nama_kategori = ? "
@@ -126,5 +127,31 @@ public class kategoriDao {
                     + e.getMessage());
             return false;
         }
+    }
+
+    // Mencari kategori berdasarkan nama atau ID
+    public List<kategori> cari(String keyword) {
+        List<kategori> list = new ArrayList<>();
+        String sql = "SELECT * FROM kategori "
+                   + "WHERE nama_kategori LIKE ? OR CAST(id_kategori AS TEXT) LIKE ?";
+
+        try (Connection conn = koneksi.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            String like = "%" + keyword.trim() + "%";
+            ps.setString(1, like);
+            ps.setString(2, like);
+
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    list.add(new kategori(
+                        rs.getInt("id_kategori"),
+                        rs.getString("nama_kategori")));
+                }
+            }
+        } catch (SQLException e) {
+            System.out.println("Gagal mencari kategori: " + e.getMessage());
+        }
+        return list;
     }
 }

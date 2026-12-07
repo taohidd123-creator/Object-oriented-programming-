@@ -4,6 +4,11 @@
  */
 package View;
 
+import javax.swing.JButton;
+import javax.swing.JComboBox;
+import javax.swing.JScrollPane;
+import javax.swing.JTable;
+
 /**
  *
  * @author HYPE AMD
@@ -18,6 +23,47 @@ public class laporanView extends javax.swing.JPanel {
         new Controller.laporanController(this);
     }
 
+    public JButton getBtn_cetak() {
+        return btn_cetak;
+    }
+
+    public void setBtn_cetak(JButton btn_cetak) {
+        this.btn_cetak = btn_cetak;
+    }
+
+    public JComboBox<String> getCmb_jnslaporan() {
+        return cmb_jnslaporan;
+    }
+
+    public void setCmb_jnslaporan(JComboBox<String> cmb_jnslaporan) {
+        this.cmb_jnslaporan = cmb_jnslaporan;
+    }
+
+    public JComboBox<String> getCmb_periodelaporan() {
+        return cmb_periodelaporan;
+    }
+
+    public void setCmb_periodelaporan(JComboBox<String> cmb_periodelaporan) {
+        this.cmb_periodelaporan = cmb_periodelaporan;
+    }
+
+    public JScrollPane getjScrollPane2() {
+        return jScrollPane2;
+    }
+
+    public void setjScrollPane2(JScrollPane jScrollPane2) {
+        this.jScrollPane2 = jScrollPane2;
+    }
+
+    public JTable getTbl_laporan() {
+        return tbl_laporan;
+    }
+
+    public void setTbl_laporan(JTable tbl_laporan) {
+        this.tbl_laporan = tbl_laporan;
+    }
+    
+    
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -211,4 +257,13 @@ public class laporanView extends javax.swing.JPanel {
     private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JTable tbl_laporan;
     // End of variables declaration//GEN-END:variables
+
+    // Label judul laporan: "LAPORAN <jenis>" dan "PERIODE <bulan tahun>"
+    public javax.swing.JLabel getLbl_jenisLaporan() {
+        return jLabel3;
+    }
+
+    public javax.swing.JLabel getLbl_periode() {
+        return jLabel5;
+    }
 }

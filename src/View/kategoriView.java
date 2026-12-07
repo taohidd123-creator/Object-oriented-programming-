@@ -4,6 +4,11 @@
  */
 package View;
 
+import javax.swing.JButton;
+import javax.swing.JScrollPane;
+import javax.swing.JTable;
+import javax.swing.JTextField;
+
 /**
  *
  * @author HYPE AMD
@@ -15,9 +20,74 @@ public class kategoriView extends javax.swing.JPanel {
      */
     public kategoriView() {
         initComponents();
-        new Controller.kategoriController();
+        new Controller.kategoriController(this);
     }
 
+    public JButton getBtn_hapus_kategori() {
+        return btn_hapus_kategori;
+    }
+
+    public void setBtn_hapus_kategori(JButton btn_hapus_kategori) {
+        this.btn_hapus_kategori = btn_hapus_kategori;
+    }
+
+    public JButton getBtn_simpan_kategori() {
+        return btn_simpan_kategori;
+    }
+
+    public void setBtn_simpan_kategori(JButton btn_simpan_kategori) {
+        this.btn_simpan_kategori = btn_simpan_kategori;
+    }
+
+    public JButton getBtn_ubah_kategori() {
+        return btn_ubah_kategori;
+    }
+
+    public void setBtn_ubah_kategori(JButton btn_ubah_kategori) {
+        this.btn_ubah_kategori = btn_ubah_kategori;
+    }
+
+    public JScrollPane getjScrollPane1() {
+        return jScrollPane1;
+    }
+
+    public void setjScrollPane1(JScrollPane jScrollPane1) {
+        this.jScrollPane1 = jScrollPane1;
+    }
+
+    public JTable getTbl_kategori() {
+        return tbl_kategori;
+    }
+
+    public void setTbl_kategori(JTable tbl_kategori) {
+        this.tbl_kategori = tbl_kategori;
+    }
+
+    public JTextField getTxt_carikategori() {
+        return txt_carikategori;
+    }
+
+    public void setTxt_carikategori(JTextField txt_carikategori) {
+        this.txt_carikategori = txt_carikategori;
+    }
+
+    public JTextField getTxt_idkategori() {
+        return txt_idkategori;
+    }
+
+    public void setTxt_idkategori(JTextField txt_idkategori) {
+        this.txt_idkategori = txt_idkategori;
+    }
+
+    public JTextField getTxt_namakategori() {
+        return txt_namakategori;
+    }
+
+    public void setTxt_namakategori(JTextField txt_namakategori) {
+        this.txt_namakategori = txt_namakategori;
+    }
+
+    
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always

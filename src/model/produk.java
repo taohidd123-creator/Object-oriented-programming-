@@ -13,19 +13,23 @@ import java.math.BigDecimal;
 public class produk {
     private int id_produk;
     private int id_kategori;
-    private String id_supplier;
     private String namaProduk;
     private BigDecimal hargaProduk;
+
+    // Hanya untuk tampilan (hasil JOIN / hitungan), tidak disimpan di tabel produk
+    private String namaKategori;
+    private int stok;
+
+    public produk() {
+    }
 
     public produk(int id_produk, String namaProduk, int id_kategori, BigDecimal hargaProduk) {
         this.id_produk = id_produk;
         this.namaProduk = namaProduk;
         this.id_kategori = id_kategori;
         this.hargaProduk = hargaProduk;
-       
     }
 
-    
     public int getId_produk() {
         return id_produk;
     }
@@ -40,14 +44,6 @@ public class produk {
 
     public void setId_kategori(int id_kategori) {
         this.id_kategori = id_kategori;
-    }
-
-    public String getId_supplier() {
-        return id_supplier;
-    }
-
-    public void setId_supplier(String id_supplier) {
-        this.id_supplier = id_supplier;
     }
 
     public String getNamaProduk() {
@@ -65,6 +61,20 @@ public class produk {
     public void setHargaProduk(BigDecimal hargaProduk) {
         this.hargaProduk = hargaProduk;
     }
-    
-    
+
+    public String getNamaKategori() {
+        return namaKategori;
+    }
+
+    public void setNamaKategori(String namaKategori) {
+        this.namaKategori = namaKategori;
+    }
+
+    public int getStok() {
+        return stok;
+    }
+
+    public void setStok(int stok) {
+        this.stok = stok;
+    }
 }

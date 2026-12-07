@@ -14,6 +14,9 @@ public class anggota {
     private String alamatAnggota;
     private String noTelp;
 
+    public anggota() {
+    }
+
     public anggota(String id_anggota, String namaAnggota, String alamatAnggota, String noTelp) {
         this.id_anggota = id_anggota;
         this.namaAnggota = namaAnggota;

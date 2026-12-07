@@ -14,6 +14,9 @@ public class supplier {
     private String alamat;
     private String noTelp;
 
+    public supplier() {
+    }
+
     public supplier(String id_supplier, String namaSupplier, String alamat, String noTelp) {
         this.id_supplier = id_supplier;
         this.namaSupplier = namaSupplier;

@@ -4,6 +4,12 @@
  */
 package View;
 
+import com.toedter.calendar.JDateChooser;
+import javax.swing.JButton;
+import javax.swing.JScrollPane;
+import javax.swing.JTable;
+import javax.swing.JTextField;
+
 /**
  *
  * @author HYPE AMD
@@ -15,9 +21,65 @@ public class stokView extends javax.swing.JPanel {
      */
     public stokView() {
         initComponents();
-        new Controller.stokController();
+        new Controller.stokController(this);
     }
 
+    public JButton getBtn_simpan_stok() {
+        return btn_simpan_stok;
+    }
+
+    public void setBtn_simpan_stok(JButton btn_simpan_stok) {
+        this.btn_simpan_stok = btn_simpan_stok;
+    }
+
+    public JButton getBtn_ubah_stok() {
+        return btn_ubah_stok;
+    }
+
+    public void setBtn_ubah_stok(JButton btn_ubah_stok) {
+        this.btn_ubah_stok = btn_ubah_stok;
+    }
+
+    public JScrollPane getjScrollPane1() {
+        return jScrollPane1;
+    }
+
+    public void setjScrollPane1(JScrollPane jScrollPane1) {
+        this.jScrollPane1 = jScrollPane1;
+    }
+
+    public JTable getTbl_stok() {
+        return tbl_stok;
+    }
+
+    public void setTbl_stok(JTable tbl_stok) {
+        this.tbl_stok = tbl_stok;
+    }
+
+    public JTextField getTxt_idproduk() {
+        return txt_idproduk;
+    }
+
+    public void setTxt_idproduk(JTextField txt_idproduk) {
+        this.txt_idproduk = txt_idproduk;
+    }
+
+    public JTextField getTxt_jumlahstok() {
+        return txt_jumlahstok;
+    }
+
+    public void setTxt_jumlahstok(JTextField txt_jumlahstok) {
+        this.txt_jumlahstok = txt_jumlahstok;
+    }
+
+    public JDateChooser getTxt_tanggalStok() {
+        return txt_tanggalStok;
+    }
+
+    public void setTxt_tanggalStok(JDateChooser txt_tanggalStok) {
+        this.txt_tanggalStok = txt_tanggalStok;
+    }
+    
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always

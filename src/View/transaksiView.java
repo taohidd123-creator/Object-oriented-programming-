@@ -15,7 +15,7 @@ public class transaksiView extends javax.swing.JPanel {
      */
     public transaksiView() {
         initComponents();
-        new Controller.transaksiController();
+        new Controller.transaksiController(this);
     }
 
     /**
@@ -308,4 +308,41 @@ public class transaksiView extends javax.swing.JPanel {
     private javax.swing.JTextField txt_jumlah;
     private com.toedter.calendar.JDateChooser txt_tanggal;
     // End of variables declaration//GEN-END:variables
+
+    // ===== Getter untuk transaksiController =====
+    public javax.swing.JButton getBtn_simpantransaksi() {
+        return btn_simpantransaksi;
+    }
+
+    public javax.swing.JButton getBtn_tambah() {
+        return btn_tambah;
+    }
+
+    public javax.swing.JComboBox<String> getCmb_produk() {
+        return cmb_produk;
+    }
+
+    public javax.swing.JTable getTbl_transaksi() {
+        return tbl_transaksi;
+    }
+
+    public javax.swing.JLabel getTxtTotal() {
+        return txtTotal;
+    }
+
+    public javax.swing.JTextField getTxt_idanggota() {
+        return txt_idanggota;
+    }
+
+    public javax.swing.JTextField getTxt_idtransaksi() {
+        return txt_idtransaksi;
+    }
+
+    public javax.swing.JTextField getTxt_jumlah() {
+        return txt_jumlah;
+    }
+
+    public com.toedter.calendar.JDateChooser getTxt_tanggal() {
+        return txt_tanggal;
+    }
 }

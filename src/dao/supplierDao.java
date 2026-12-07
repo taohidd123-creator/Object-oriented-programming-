@@ -31,7 +31,7 @@ public class supplierDao {
                     rs.getString("id_supplier"),
                     rs.getString("nama_supplier"),
                     rs.getString("alamat"),
-                    rs.getString("no_telepon")
+                    rs.getString("no_telp")
                 );
 
                 list.add(s);
@@ -60,7 +60,7 @@ public class supplierDao {
                         rs.getString("id_supplier"),
                         rs.getString("nama_supplier"),
                         rs.getString("alamat"),
-                        rs.getString("no_telepon")
+                        rs.getString("no_telp")
                     );
                 }
             }

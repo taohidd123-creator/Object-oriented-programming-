@@ -4,6 +4,11 @@
  */
 package View;
 
+import javax.swing.JButton;
+import javax.swing.JScrollPane;
+import javax.swing.JTable;
+import javax.swing.JTextField;
+
 /**
  *
  * @author HYPE AMD
@@ -15,8 +20,81 @@ public class supplierView extends javax.swing.JPanel {
      */
     public supplierView() {
         initComponents();
-        new Controller.supplierController();
+        new Controller.supplierController(this);
     }
+
+    public JButton getBtn_hapus_supp() {
+        return btn_hapus_supp;
+    }
+
+    public void setBtn_hapus_supp(JButton btn_hapus_supp) {
+        this.btn_hapus_supp = btn_hapus_supp;
+    }
+
+    public JButton getBtn_simpan_supp() {
+        return btn_simpan_supp;
+    }
+
+    public void setBtn_simpan_supp(JButton btn_simpan_supp) {
+        this.btn_simpan_supp = btn_simpan_supp;
+    }
+
+    public JButton getBtn_ubah_supp() {
+        return btn_ubah_supp;
+    }
+
+    public void setBtn_ubah_supp(JButton btn_ubah_supp) {
+        this.btn_ubah_supp = btn_ubah_supp;
+    }
+
+    public JScrollPane getjScrollPane1() {
+        return jScrollPane1;
+    }
+
+    public void setjScrollPane1(JScrollPane jScrollPane1) {
+        this.jScrollPane1 = jScrollPane1;
+    }
+
+    public JTable getTbl_supplier() {
+        return tbl_supplier;
+    }
+
+    public void setTbl_supplier(JTable tbl_supplier) {
+        this.tbl_supplier = tbl_supplier;
+    }
+
+    public JTextField getTxt_alamatsupplier() {
+        return txt_alamatsupplier;
+    }
+
+    public void setTxt_alamatsupplier(JTextField txt_alamatsupplier) {
+        this.txt_alamatsupplier = txt_alamatsupplier;
+    }
+
+    public JTextField getTxt_idsupplier() {
+        return txt_idsupplier;
+    }
+
+    public void setTxt_idsupplier(JTextField txt_idsupplier) {
+        this.txt_idsupplier = txt_idsupplier;
+    }
+
+    public JTextField getTxt_namasupplier() {
+        return txt_namasupplier;
+    }
+
+    public void setTxt_namasupplier(JTextField txt_namasupplier) {
+        this.txt_namasupplier = txt_namasupplier;
+    }
+
+    public JTextField getTxt_notelpsupplier() {
+        return txt_notelpsupplier;
+    }
+
+    public void setTxt_notelpsupplier(JTextField txt_notelpsupplier) {
+        this.txt_notelpsupplier = txt_notelpsupplier;
+    }
+    
 
     /**
      * This method is called from within the constructor to initialize the form.

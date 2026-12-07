@@ -37,7 +37,7 @@ public class anggotaDao {
                     rs.getString("id_anggota"),
                     rs.getString("nama_anggota"),
                     rs.getString("alamat"),
-                    rs.getString("no_telepon")
+                    rs.getString("no_telp")
                 );
 
                 data.add(a);
@@ -76,7 +76,7 @@ public class anggotaDao {
     public boolean update(anggota a) {
 
         String sql = "UPDATE anggota SET "
-                   + "nama_anggota = ?, alamat = ?, no_telepon = ? "
+                   + "nama_anggota = ?, alamat = ?, no_telp = ? "
                    + "WHERE id_anggota = ?";
 
         try (Connection con = koneksi.getConnection();
@@ -131,7 +131,7 @@ public class anggotaDao {
                         rs.getString("id_anggota"),
                         rs.getString("nama_anggota"),
                         rs.getString("alamat"),
-                        rs.getString("no_telepon")
+                        rs.getString("no_telp")
                     );
                 }
             }
@@ -141,5 +141,17 @@ public class anggotaDao {
         }
 
         return null;
+    }
+
+    // Jumlah anggota (untuk dashboard)
+    public int count() {
+        try (Connection conn = koneksi.getConnection();
+             PreparedStatement ps = conn.prepareStatement("SELECT COUNT(*) FROM anggota");
+             ResultSet rs = ps.executeQuery()) {
+            return rs.next() ? rs.getInt(1) : 0;
+        } catch (SQLException e) {
+            System.out.println("Gagal menghitung anggota: " + e.getMessage());
+            return 0;
+        }
     }
 }

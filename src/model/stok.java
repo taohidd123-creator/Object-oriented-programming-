@@ -14,8 +14,11 @@ public class stok {
     private int id_produk;
     private int jumlahStok;
     private Date tanggal;
-    
 
+    public stok() {
+    }
+    
+    
     public stok(int id_stok, int id_produk, int jumlahStok, Date tanggal) {
         this.id_stok = id_stok;
         this.id_produk = id_produk;

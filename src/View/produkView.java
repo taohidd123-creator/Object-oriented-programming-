@@ -4,6 +4,12 @@
  */
 package View;
 
+import javax.swing.JButton;
+import javax.swing.JComboBox;
+import javax.swing.JScrollPane;
+import javax.swing.JTable;
+import javax.swing.JTextField;
+
 /**
  *
  * @author HYPE AMD
@@ -15,9 +21,98 @@ public class produkView extends javax.swing.JPanel {
      */
     public produkView() {
         initComponents();
-        new Controller.produkController();
+        new Controller.produkController(this);
     }
 
+    public JButton getBtn_hapus_produk() {
+        return btn_hapus_produk;
+    }
+
+    public void setBtn_hapus_produk(JButton btn_hapus_produk) {
+        this.btn_hapus_produk = btn_hapus_produk;
+    }
+
+    public JButton getBtn_simpan_produk() {
+        return btn_simpan_produk;
+    }
+
+    public void setBtn_simpan_produk(JButton btn_simpan_produk) {
+        this.btn_simpan_produk = btn_simpan_produk;
+    }
+
+    public JButton getBtn_ubah_produk() {
+        return btn_ubah_produk;
+    }
+
+    public void setBtn_ubah_produk(JButton btn_ubah_produk) {
+        this.btn_ubah_produk = btn_ubah_produk;
+    }
+
+    public JComboBox<String> getCmb_kategori() {
+        return cmb_kategori;
+    }
+
+    public void setCmb_kategori(JComboBox<String> cmb_kategori) {
+        this.cmb_kategori = cmb_kategori;
+    }
+
+    public JScrollPane getjScrollPane1() {
+        return jScrollPane1;
+    }
+
+    public void setjScrollPane1(JScrollPane jScrollPane1) {
+        this.jScrollPane1 = jScrollPane1;
+    }
+
+    public JTable getTbl_produk() {
+        return tbl_produk;
+    }
+
+    public void setTbl_produk(JTable tbl_produk) {
+        this.tbl_produk = tbl_produk;
+    }
+
+    public JTextField getTxt_cariprodk() {
+        return txt_cariprodk;
+    }
+
+    public void setTxt_cariprodk(JTextField txt_cariprodk) {
+        this.txt_cariprodk = txt_cariprodk;
+    }
+
+    public JTextField getTxt_harga() {
+        return txt_harga;
+    }
+
+    public void setTxt_harga(JTextField txt_harga) {
+        this.txt_harga = txt_harga;
+    }
+
+    public JTextField getTxt_idproduk() {
+        return txt_idproduk;
+    }
+
+    public void setTxt_idproduk(JTextField txt_idproduk) {
+        this.txt_idproduk = txt_idproduk;
+    }
+
+    public JTextField getTxt_namaproduk() {
+        return txt_namaproduk;
+    }
+
+    public void setTxt_namaproduk(JTextField txt_namaproduk) {
+        this.txt_namaproduk = txt_namaproduk;
+    }
+
+    public JTextField getTxt_stok() {
+        return txt_stok;
+    }
+
+    public void setTxt_stok(JTextField txt_stok) {
+        this.txt_stok = txt_stok;
+    }
+    
+    
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
