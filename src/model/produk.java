@@ -15,19 +15,21 @@ public class produk {
     private int id_kategori;
     private String namaProduk;
     private BigDecimal hargaProduk;
-
-    // Hanya untuk tampilan (hasil JOIN / hitungan), tidak disimpan di tabel produk
+    private String id_supplier;
+    
     private String namaKategori;
     private int stok;
+    private String namaSupplier;
 
     public produk() {
     }
 
-    public produk(int id_produk, String namaProduk, int id_kategori, BigDecimal hargaProduk) {
+    public produk(int id_produk, String namaProduk, int id_kategori, BigDecimal hargaProduk,String id_supplier) {
         this.id_produk = id_produk;
         this.namaProduk = namaProduk;
         this.id_kategori = id_kategori;
         this.hargaProduk = hargaProduk;
+        this.id_supplier = id_supplier;
     }
 
     public int getId_produk() {
@@ -61,6 +63,14 @@ public class produk {
     public void setHargaProduk(BigDecimal hargaProduk) {
         this.hargaProduk = hargaProduk;
     }
+    
+    public String getSupplier() {
+        return id_supplier;
+    }
+
+    public void setSupplier(String id_supplier) {
+        this.id_supplier = id_supplier;
+    }
 
     public String getNamaKategori() {
         return namaKategori;
@@ -77,4 +87,17 @@ public class produk {
     public void setStok(int stok) {
         this.stok = stok;
     }
+
+    public String getNamaSupplier() {
+         return namaSupplier;
+    }
+
+    public void setNamaSupplier(String namaSupplier) {
+        this.namaSupplier = namaSupplier;
+    }
+    
+    
+    
+  
+    
 }

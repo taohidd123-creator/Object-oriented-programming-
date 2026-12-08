@@ -22,23 +22,32 @@ public class produkDao {
           + " - COALESCE((SELECT SUM(d.jumlah) FROM detailtransaksi d WHERE d.id_produk = p.id_produk), 0))";
 
     private static final String SELECT_PRODUK =
-            "SELECT p.id_produk, p.nama_produk, p.id_kategori, p.harga, "
-          + "k.nama_kategori, " + STOK_TERSEDIA + " AS stok "
-          + "FROM produk p LEFT JOIN kategori k ON k.id_kategori = p.id_kategori ";
-
+        "SELECT p.id_produk, p.nama_produk, p.id_kategori, "
+      + "p.id_supplier, p.harga, "
+      + "k.nama_kategori, "
+      + "s.nama_supplier, "
+      + STOK_TERSEDIA + " AS stok "
+      + "FROM produk p "
+      + "LEFT JOIN kategori k ON k.id_kategori = p.id_kategori "
+      + "LEFT JOIN supplier s ON s.id_supplier = p.id_supplier ";
+    
     private produk baca(ResultSet rs) throws SQLException {
-        produk p = new produk(
-            rs.getInt("id_produk"),
-            rs.getString("nama_produk"),
-            rs.getInt("id_kategori"),
-            rs.getBigDecimal("harga")
-        );
-        p.setNamaKategori(rs.getString("nama_kategori"));
-        p.setStok(rs.getInt("stok"));
-        return p;
-    }
+    produk p = new produk(
+        rs.getInt("id_produk"),
+        rs.getString("nama_produk"),
+        rs.getInt("id_kategori"),
+        rs.getBigDecimal("harga"),
+        rs.getString("id_supplier")
+    );
 
-    // Mengambil semua data produk
+    p.setNamaKategori(rs.getString("nama_kategori"));
+    p.setNamaSupplier(rs.getString("nama_supplier"));
+    p.setStok(rs.getInt("stok"));
+
+    return p;
+}
+
+ 
     public List<produk> getAll() {
         return query(SELECT_PRODUK + "ORDER BY p.id_produk", null);
     }
@@ -106,59 +115,74 @@ public class produkDao {
     // Menambahkan produk. id_produk = 0 -> otomatis.
     // Stok diisi lewat menu Kelola Stok.
     public boolean insert(produk p) {
-        boolean pakaiId = p.getId_produk() > 0;
-        String sql = pakaiId
-                ? "INSERT INTO produk (id_produk, nama_produk, id_kategori, harga) VALUES (?, ?, ?, ?)"
-                : "INSERT INTO produk (nama_produk, id_kategori, harga) VALUES (?, ?, ?)";
+    boolean pakaiId = p.getId_produk() > 0;
 
-        try (Connection conn = koneksi.getConnection()) {
-            conn.setAutoCommit(false);
-            try {
-                try (PreparedStatement ps = conn.prepareStatement(sql)) {
-                    int i = 1;
-                    if (pakaiId) {
-                        ps.setInt(i++, p.getId_produk());
-                    }
-                    ps.setString(i++, p.getNamaProduk());
-                    ps.setInt(i++, p.getId_kategori());
-                    ps.setBigDecimal(i, p.getHargaProduk());
-                    ps.executeUpdate();
+    String sql = pakaiId
+            ? "INSERT INTO produk "
+              + "(id_produk, nama_produk, id_kategori, id_supplier, harga) "
+              + "VALUES (?, ?, ?, ?, ?)"
+            : "INSERT INTO produk "
+              + "(nama_produk, id_kategori, id_supplier, harga) "
+              + "VALUES (?, ?, ?, ?)";
+
+    try (Connection conn = koneksi.getConnection()) {
+        conn.setAutoCommit(false);
+
+        try {
+            try (PreparedStatement ps = conn.prepareStatement(sql)) {
+                int i = 1;
+
+                if (pakaiId) {
+                    ps.setInt(i++, p.getId_produk());
                 }
 
-                conn.commit();
-                return true;
+                ps.setString(i++, p.getNamaProduk());
+                ps.setInt(i++, p.getId_kategori());
+                ps.setString(i++, p.getSupplier());
+                ps.setBigDecimal(i, p.getHargaProduk());
 
-            } catch (SQLException e) {
-                conn.rollback();
-                throw e;
+                ps.executeUpdate();
             }
 
+            conn.commit();
+            return true;
+
         } catch (SQLException e) {
-            System.out.println("Gagal menambahkan produk: " + e.getMessage());
-            return false;
+            conn.rollback();
+            throw e;
         }
+
+    } catch (SQLException e) {
+        System.out.println("Gagal menambahkan produk: " + e.getMessage());
+        return false;
     }
+}
 
     // Mengubah data produk (stok diatur lewat menu Kelola Stok)
     public boolean update(produk p) {
-        String sql = "UPDATE produk SET "
-                   + "id_kategori = ?, nama_produk = ?, harga = ? "
-                   + "WHERE id_produk = ?";
+    String sql = "UPDATE produk SET "
+               + "id_kategori = ?, "
+               + "id_supplier = ?, "
+               + "nama_produk = ?, "
+               + "harga = ? "
+               + "WHERE id_produk = ?";
 
-        try (Connection conn = koneksi.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
+    try (Connection conn = koneksi.getConnection();
+         PreparedStatement ps = conn.prepareStatement(sql)) {
 
-            ps.setInt(1, p.getId_kategori());
-            ps.setString(2, p.getNamaProduk());
-            ps.setBigDecimal(3, p.getHargaProduk());
-            ps.setInt(4, p.getId_produk());
-            return ps.executeUpdate() > 0;
+        ps.setInt(1, p.getId_kategori());
+        ps.setString(2, p.getSupplier());
+        ps.setString(3, p.getNamaProduk());
+        ps.setBigDecimal(4, p.getHargaProduk());
+        ps.setInt(5, p.getId_produk());
 
-        } catch (SQLException e) {
-            System.out.println("Gagal mengubah produk: " + e.getMessage());
-            return false;
-        }
+        return ps.executeUpdate() > 0;
+
+    } catch (SQLException e) {
+        System.out.println("Gagal mengubah produk: " + e.getMessage());
+        return false;
     }
+}
 
     // Menghapus produk (beserta riwayat stoknya). Gagal bila sudah pernah terjual.
     public boolean delete(int id) {

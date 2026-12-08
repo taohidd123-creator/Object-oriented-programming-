@@ -8,6 +8,8 @@ import model.produk;
 import model.kategori;
 import dao.produkDao;
 import dao.kategoriDao;
+import model.supplier;
+import dao.supplierDao;
 import View.produkView;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
@@ -22,25 +24,30 @@ public class produkController {
     private DefaultTableModel tableModel;
     private produkDao dao;
     private kategoriDao katDao;
-
-    // Daftar kategori, urutannya sama dengan isi combo box
+    private supplierDao supDao;
+    
+    
+    private List<supplier> daftarSupplier = new ArrayList<>();
     private List<kategori> daftarKategori = new ArrayList<>();
 
     public produkController(produkView v) {
-        this.view = v;
-        this.dao = new produkDao();
-        this.katDao = new kategoriDao();
-        initTableModel();
-        loadComboKategori();
-        tampilData();
-        setTableClick();
-        setSearchListener();
-        setButtonListener();
-    }
+    this.view = v;
+    this.dao = new produkDao();
+    this.katDao = new kategoriDao();
+    this.supDao = new supplierDao();
+
+    initTableModel();
+    loadComboKategori();
+    loadComboSupplier();
+    tampilData();
+    setTableClick();
+    setSearchListener();
+    setButtonListener();
+}
 
     private void initTableModel() {
         tableModel = new DefaultTableModel(
-            new Object[]{"NO", "ID Produk", "Nama Produk", "Kategori", "Harga", "Stok"}, 0
+            new Object[]{"ID Produk", "Nama Produk", "Kategori", "Harga", "Stok", "Supplier"}, 0
         ) {
             @Override
             public boolean isCellEditable(int row, int column) {
@@ -64,6 +71,9 @@ public class produkController {
         if (view.getCmb_kategori().getItemCount() > 0) {
             view.getCmb_kategori().setSelectedIndex(0);
         }
+        if (view.getCmb_supplier().getItemCount() > 0) {
+            view.getCmb_supplier().setSelectedIndex(0);}
+        
         view.getTxt_harga().setText("");
         view.getTbl_produk().clearSelection();
     }
@@ -75,35 +85,57 @@ public class produkController {
 
     private void isiTabel(List<produk> list) {
         tableModel.setRowCount(0);
-        int no = 1;
+       
         for (produk p : list) {
             Object[] row = {
-                no++,
+               
                 p.getId_produk(),
                 p.getNamaProduk(),
                 p.getNamaKategori(),
                 p.getHargaProduk(),
-                p.getStok()
+                p.getStok(),
+                p.getNamaSupplier()
             };
             tableModel.addRow(row);
         }
     }
 
     public void setTableClick() {
-        view.getTbl_produk().getSelectionModel().addListSelectionListener(e -> {
-            int row = view.getTbl_produk().getSelectedRow();
-            if (row != -1) {
-                view.getTxt_idproduk().setText(tableModel.getValueAt(row, 1).toString());
-                view.getTxt_namaproduk().setText(tableModel.getValueAt(row, 2).toString());
-                Object kat = tableModel.getValueAt(row, 3);
-                if (kat != null) {
-                    view.getCmb_kategori().setSelectedItem(kat.toString());
-                }
-                view.getTxt_harga().setText(tableModel.getValueAt(row, 4).toString());
-            }
-        });
-    }
+    view.getTbl_produk().getSelectionModel().addListSelectionListener(e -> {
 
+        if (e.getValueIsAdjusting()) return;
+
+        int row = view.getTbl_produk().getSelectedRow();
+
+        if (row != -1) {
+
+            view.getTxt_idproduk().setText(
+                tableModel.getValueAt(row, 0).toString()
+            );
+
+            view.getTxt_namaproduk().setText(
+                tableModel.getValueAt(row, 1).toString()
+            );
+
+            view.getCmb_kategori().setSelectedItem(
+                tableModel.getValueAt(row, 2).toString()
+            );
+
+            view.getTxt_harga().setText(
+                tableModel.getValueAt(row, 3).toString()
+            );
+
+            Object supplier = tableModel.getValueAt(row, 5);
+
+            if (supplier != null) {
+                view.getCmb_supplier().setSelectedItem(
+                    supplier.toString()
+                );
+            }
+        }
+    });
+}
+    
     public void setSearchListener() {
         view.getTxt_cariprodk().addKeyListener(new KeyAdapter() {
             @Override
@@ -120,6 +152,7 @@ public class produkController {
         String nama = view.getTxt_namaproduk().getText().trim();
         String harga = view.getTxt_harga().getText().trim();
         int idx = view.getCmb_kategori().getSelectedIndex();
+        int idxSupplier = view.getCmb_supplier().getSelectedIndex();
 
         if (nama.isEmpty() || harga.isEmpty()) {
             JOptionPane.showMessageDialog(view, "Nama produk dan harga tidak boleh kosong");
@@ -128,6 +161,10 @@ public class produkController {
         if (idx < 0 || idx >= daftarKategori.size()) {
             JOptionPane.showMessageDialog(view, "Pilih kategori terlebih dahulu (tambah dulu di menu Kategori)");
             return null;
+        }
+        if (idxSupplier < 0 || idxSupplier >= daftarSupplier.size()) {
+        JOptionPane.showMessageDialog(view, "Pilih supplier terlebih dahulu");
+        return null;
         }
 
         produk p = new produk();
@@ -142,6 +179,7 @@ public class produkController {
         }
         p.setNamaProduk(nama);
         p.setId_kategori(daftarKategori.get(idx).getId_kategori());
+        p.setSupplier(daftarSupplier.get(idxSupplier).getId_supplier());
         return p;
     }
 
@@ -168,7 +206,7 @@ public class produkController {
         produk p = bacaForm();
         if (p == null) return;
         // ID produk diambil dari baris terpilih supaya tidak bisa berubah
-        p.setId_produk(Integer.parseInt(tableModel.getValueAt(baris, 1).toString()));
+        p.setId_produk(Integer.parseInt(tableModel.getValueAt(baris, 0).toString()));
 
         if (dao.update(p)) {
             JOptionPane.showMessageDialog(view, "Data produk terupdate!");
@@ -186,13 +224,22 @@ public class produkController {
             return;
         }
 
-        int id = Integer.parseInt(tableModel.getValueAt(baris, 1).toString());
+        int id = Integer.parseInt(tableModel.getValueAt(baris, 0).toString());
         if (dao.delete(id)) {
             JOptionPane.showMessageDialog(view, "Data produk dihapus!");
             tampilData();
             clearForm();
         } else {
             JOptionPane.showMessageDialog(view, "Gagal menghapus produk (sudah pernah terjual?)");
+        }
+    }
+    public void loadComboSupplier() {
+        view.getCmb_supplier().removeAllItems();
+
+        daftarSupplier = supDao.getAll();
+
+        for (supplier s : daftarSupplier) {
+            view.getCmb_supplier().addItem(s.getNamaSupplier());
         }
     }
 
